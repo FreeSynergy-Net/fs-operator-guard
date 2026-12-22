@@ -1,0 +1,24 @@
+[package]
+name = "fs-module-guard-read"
+description = "FreeSynergy module guard: the read side of the module contract (ModuleRead): what the guard declares, and nothing it holds (no page, no blob, no changes, no change feed)"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# Depends ONLY on the contract and on the data of the declaration, never on a crate that holds state or opens a store (fs-guard, fs-objects, turso):
+# `tests/holds_no_material.rs` reads the dependency tree.
+[dependencies]
+fs-kernel-interfaces = { version = "0.8.7", registry = "freesynergy" }
+fs-kernel-decision = { version = "0.8.7", registry = "freesynergy" }
+fs-kernel-guard = { version = "0.8.7", registry = "freesynergy" }
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
+toml = "0.8"
+
+[dev-dependencies]
+# `owner::fake::person`: a made-up person for the context of a test.
+fs-kernel-interfaces = { version = "0.8.7", registry = "freesynergy", features = ["fake"] }
+tokio = { version = "1", features = ["rt", "macros"] }

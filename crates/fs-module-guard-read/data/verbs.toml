@@ -1,0 +1,9 @@
+# The AS2 activity of each command the guard serves, by the word of `fs_kernel_guard::GuardMethod::served_word`. Whether a command is for people only is NOT here: every
+# served word is signed by a device of the owner (a proof of a person), so every command is declared for people only. `tests/declared_like_the_service.rs` keeps this list and
+# the served words equal both ways: a served word without a line here does not build a module, and a line that is no served word is refused.
+invite = "Invite"
+release = "Update"
+revoke = "Remove"
+stop = "Update"
+reopen = "Update"
+uninvite = "Remove"
