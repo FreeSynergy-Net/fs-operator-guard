@@ -3,7 +3,8 @@
 mod common;
 
 use common::{OWNER, World, args};
-use fs_guard::{Allowance, Method, Question, Verdict};
+use fs_guard::{Allowance, Question, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallChoice, ToolCallDecision, ToolCallOutcome};
 use serde_json::json;
 #[allow(clippy::result_large_err)] // the door's own refusal type
@@ -116,7 +117,7 @@ async fn another_signature_for_the_same_bytes_is_the_same_proof() {
         &revision,
     );
     let bytes =
-        fs_guard::signed_bytes(&w.identity, Method::Decide, OWNER, &arguments, &[]).unwrap();
+        fs_guard::signed_bytes(&w.identity, GuardMethod::Decide, OWNER, &arguments, &[]).unwrap();
     let other = w
         .owner
         .pair

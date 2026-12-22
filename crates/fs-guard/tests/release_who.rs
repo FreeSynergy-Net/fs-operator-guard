@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 #[tokio::test]
 async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
     use common::{Device, FRIEND};
-    use fs_guard::Method;
+    use fs_kernel_guard::GuardMethod;
     let w = World::with_ai().await;
     let friend = Device::new(FRIEND, 2);
     let key: String = friend.public().iter().fold(String::new(), |mut s, b| {
@@ -19,7 +19,7 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
     });
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -35,7 +35,7 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
     };
     let proof = friend.proof(
         &w.identity,
-        Method::Release,
+        GuardMethod::Release,
         &[AI.as_bytes(), b"readsOnly", b"message"],
     );
     assert!(matches!(
@@ -43,7 +43,7 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
         Err(GuardError::Refused(Refusal::NotPermitted))
     ));
     w.release(AI, R::ReadsOnly, "readsOnly").await;
-    let proof = friend.proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+    let proof = friend.proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     assert!(matches!(
         w.engine.revoke(AI, &proof).await,
         Err(GuardError::Refused(Refusal::NotPermitted))
@@ -51,7 +51,7 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
     assert_eq!(w.engine.state().await.grants.len(), 1);
 
     // The friend's own AI: the friend may, the owner may, and the friend is who gets asked.
-    let proof = friend.proof(&w.identity, Method::Invite, &[OTHER_AI.as_bytes()]);
+    let proof = friend.proof(&w.identity, GuardMethod::Invite, &[OTHER_AI.as_bytes()]);
     w.engine.invite(OTHER_AI, &proof).await.unwrap();
     let grant = AiGrant {
         profile: OTHER_AI.into(),
@@ -60,7 +60,7 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
     };
     let proof = friend.proof(
         &w.identity,
-        Method::Release,
+        GuardMethod::Release,
         &[OTHER_AI.as_bytes(), b"changes", b"message"],
     );
     w.engine.release(&grant, &proof).await.unwrap();
@@ -73,8 +73,10 @@ async fn only_who_invited_it_or_the_owner_can_release_or_revoke() {
         panic!()
     };
     assert_eq!(q.call.asked_of, FRIEND);
-    let proof = w
-        .owner
-        .proof(&w.identity, Method::Revoke, &[OTHER_AI.as_bytes(), b""]);
+    let proof = w.owner.proof(
+        &w.identity,
+        GuardMethod::Revoke,
+        &[OTHER_AI.as_bytes(), b""],
+    );
     w.engine.revoke(OTHER_AI, &proof).await.unwrap();
 }

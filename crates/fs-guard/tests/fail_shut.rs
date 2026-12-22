@@ -6,9 +6,8 @@ mod common;
 use std::sync::Arc;
 
 use common::{AI, World, args};
-use fs_guard::{
-    Guard, GuardError, GuardMode, Method, Refusal, STATE_ID, TursoGuardRepository, Verdict,
-};
+use fs_guard::{Guard, GuardError, GuardMode, Refusal, STATE_ID, TursoGuardRepository, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::ToolCallRisk;
 use fs_objects::traits::UnloggedObjects;
 use fs_objects::{Envelope, ObjectId, StoredObject, TursoStore};
@@ -139,7 +138,7 @@ async fn recovery_is_local_starts_stopped_and_kills_every_older_proof() {
         Err(GuardError::Refused(Refusal::BadProof))
     ));
     w.engine
-        .reopen(&w.owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&w.owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(w.engine.state().await.mode, GuardMode::Open);
@@ -183,7 +182,7 @@ async fn every_recovery_has_an_identity_of_its_own_so_no_proof_outlives_one() {
         .unwrap();
     let first = w.engine.engine_identity().await.unwrap();
     assert_eq!(first.len(), 32);
-    let old = w.owner.proof(&first, Method::Reopen, &[]);
+    let old = w.owner.proof(&first, GuardMethod::Reopen, &[]);
     w.tamper(|doc| *doc = json!("oops")).await;
     w.enrolment
         .recover_damaged(&w.owner.public())

@@ -7,9 +7,9 @@ use std::time::Duration;
 use async_trait::async_trait;
 use fs_guard::{
     AiGrant, Arguments, Caller, Ed25519Verifier, Gate, Guard, GuardConfig, GuardEngine,
-    GuardLogEntry, GuardRepository, LocalEnrolment, Method, OwnerOnly, TursoGuardRepository,
-    Verdict,
+    GuardLogEntry, GuardRepository, LocalEnrolment, OwnerOnly, TursoGuardRepository, Verdict,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::ToolCallRisk;
 
 use super::world::MessageWorld;
@@ -197,14 +197,14 @@ impl Rig {
         enrolment.enrol_owner(&owner.public()).await.unwrap();
         let identity = engine.engine_identity().await.unwrap();
         engine
-            .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+            .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
             .await
             .unwrap();
-        let invite = owner.proof(&identity, Method::Invite, &[AI.as_bytes()]);
+        let invite = owner.proof(&identity, GuardMethod::Invite, &[AI.as_bytes()]);
         engine.invite(AI, &invite).await.unwrap();
         let release = owner.proof(
             &identity,
-            Method::Release,
+            GuardMethod::Release,
             &[AI.as_bytes(), b"readsOnly", b"message"],
         );
         let grant = AiGrant {
@@ -226,7 +226,7 @@ impl Rig {
         }
     }
 
-    pub fn proof(&self, method: Method) -> fs_guard::GuardProof {
+    pub fn proof(&self, method: GuardMethod) -> fs_guard::GuardProof {
         self.owner.proof(&self.identity, method, &[])
     }
 

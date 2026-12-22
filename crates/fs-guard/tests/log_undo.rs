@@ -3,7 +3,8 @@
 mod common;
 
 use common::{AI, OWNER, World, args};
-use fs_guard::{AiGrant, Guard, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{AiGrant, Guard, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk};
 use fs_objects::{ActivityFilter, ActivityKind, Store};
 use std::fmt::Write as _;
@@ -34,7 +35,7 @@ async fn the_log_shows_what_happened() {
     w.world.decide(q.conversation, q.message, d).await.unwrap();
     let proof = w
         .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+        .proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     w.engine.revoke(AI, &proof).await.unwrap();
     w.engine.stop(&w.stop_proof()).await.unwrap();
     w.engine.reopen(&w.reopen_proof()).await.unwrap();
@@ -157,7 +158,7 @@ async fn undo_cannot_restore_a_release() {
     assert_eq!(w.engine.state().await.grants, [grant]);
     let proof = w
         .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+        .proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     w.engine.revoke(AI, &proof).await.unwrap();
     undo_everything(&w).await;
     assert!(w.engine.state().await.grants.is_empty(), "expected empty");

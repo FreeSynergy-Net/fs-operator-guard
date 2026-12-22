@@ -8,8 +8,9 @@ use std::sync::atomic::Ordering;
 use common::rigs::{Rig, eventually};
 use common::{World, args};
 use fs_guard::{
-    Guard, GuardEngine, GuardError, GuardMode, GuardRepository, Method, Refusal, STATE_ID, Verdict,
+    Guard, GuardEngine, GuardError, GuardMode, GuardRepository, Refusal, STATE_ID, Verdict,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_objects::ObjectId;
 use fs_objects::traits::UnloggedObjects;
 use serde_json::json;
@@ -24,7 +25,7 @@ async fn a_stop_that_cannot_be_written_still_stops_and_says_so() {
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
     let report = r
         .engine
-        .stop(&r.owner.proof(&r.identity, Method::Stop, &[]))
+        .stop(&r.owner.proof(&r.identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     assert!(
@@ -67,13 +68,13 @@ async fn a_stop_that_cannot_be_written_still_stops_and_says_so() {
 async fn a_reopen_that_cannot_be_written_stays_shut() {
     let r = Rig::open().await;
     r.engine
-        .stop(&r.owner.proof(&r.identity, Method::Stop, &[]))
+        .stop(&r.owner.proof(&r.identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
     let result = r
         .engine
-        .reopen(&r.owner.proof(&r.identity, Method::Reopen, &[]))
+        .reopen(&r.owner.proof(&r.identity, GuardMethod::Reopen, &[]))
         .await;
     assert!(matches!(result, Err(GuardError::NotPersisted(_))));
     assert_eq!(verdict(&r.engine).await, Verdict::Refuse(Refusal::Stopped));
@@ -85,12 +86,12 @@ async fn a_reopen_after_a_stop_that_was_not_written_does_not_bring_the_releases_
     let r = Rig::open().await;
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
     r.engine
-        .stop(&r.owner.proof(&r.identity, Method::Stop, &[]))
+        .stop(&r.owner.proof(&r.identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     r.faulty.fail_writes.store(false, Ordering::SeqCst);
     r.engine
-        .reopen(&r.owner.proof(&r.identity, Method::Reopen, &[]))
+        .reopen(&r.owner.proof(&r.identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert!(r.engine.state().await.grants.is_empty(), "expected empty");
@@ -135,20 +136,20 @@ async fn a_logged_write_on_the_state_is_refused_by_the_store() {
 async fn a_stop_during_a_reopen_that_is_being_written_wins() {
     let r = Rig::open().await;
     r.engine
-        .stop(&r.owner.proof(&r.identity, Method::Stop, &[]))
+        .stop(&r.owner.proof(&r.identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     // A reopen is at its write, holding the lock. Now the owner pulls the stop again.
     r.faulty.hold_save.store(true, Ordering::SeqCst);
     let (engine, reopen) = (
         r.engine.clone(),
-        r.owner.proof(&r.identity, Method::Reopen, &[]),
+        r.owner.proof(&r.identity, GuardMethod::Reopen, &[]),
     );
     let reopening = tokio::spawn(async move { engine.reopen(&reopen).await });
     r.faulty.entered.notified().await;
     let (engine, stop) = (
         r.engine.clone(),
-        r.owner.proof(&r.identity, Method::Stop, &[]),
+        r.owner.proof(&r.identity, GuardMethod::Stop, &[]),
     );
     let stopping = tokio::spawn(async move { engine.stop(&stop).await });
     tokio::time::sleep(std::time::Duration::from_millis(100)).await;

@@ -17,7 +17,8 @@ use crate::digest::{hex, single_use_key, unhex};
 use crate::error::Refusal;
 use crate::identity::id_key;
 use crate::model::GuardMode;
-use crate::signed::{Method, decide_arguments, signed_bytes};
+use crate::signed::{decide_arguments, signed_bytes};
+use fs_kernel_guard::GuardMethod;
 
 /// A decision, and where it was made.
 pub(crate) struct DecideInput<'a> {
@@ -119,7 +120,7 @@ impl GuardDoc {
             &d.arguments_digest,
             &revision,
         );
-        let signed = signed_bytes(&engine, Method::Decide, &d.signer, &arguments, &[])
+        let signed = signed_bytes(&engine, GuardMethod::Decide, &d.signer, &arguments, &[])
             .ok_or(Refusal::BadProof)?;
         self.signature_holds(verifier, &d.signer, &signed, &d.proof)?;
         let used = single_use_key(b"decide", &[&signed]);

@@ -10,9 +10,9 @@ use std::time::Duration;
 use common::rigs::{Faulty, config_in};
 use common::{Device, OWNER, TestClock, encrypted};
 use fs_guard::{
-    DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, Method, OwnerOnly,
-    StopPermission,
+    DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, OwnerOnly, StopPermission,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_objects::TursoStore;
 
 /// Ed25519, but it waits first for as long as the flag is set.
@@ -73,13 +73,13 @@ async fn blocked_stop(
     enrolment.enrol_owner(&owner.public()).await.unwrap();
     let identity = engine.engine_identity().await.unwrap();
     engine
-        .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(engine.state().await.mode, GuardMode::Open);
 
     block.store(true, Ordering::SeqCst);
-    let proof = owner.proof(&identity, Method::Stop, &[]);
+    let proof = owner.proof(&identity, GuardMethod::Stop, &[]);
     let pulled = tokio::time::timeout(Duration::from_secs(5), engine.stop(&proof)).await;
     block.store(false, Ordering::SeqCst);
     assert!(

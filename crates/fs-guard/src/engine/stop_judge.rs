@@ -14,8 +14,8 @@ use super::store_access::View;
 use crate::error::Refusal;
 use crate::identity::id_key;
 use crate::model::GuardProof;
-use crate::signed::Method;
 use crate::state::{ProofRequest, StopMark};
+use fs_kernel_guard::GuardMethod;
 
 /// Who a stop from the local console is by.
 pub(crate) const LOCAL_CONSOLE: &str = "urn:freesynergy:messenger:local-console";
@@ -44,7 +44,7 @@ impl GuardEngine {
         let (owner, proof) = (self.config.owner.clone(), proof.clone());
         let judged = tokio::task::spawn_blocking(move || {
             let request = ProofRequest {
-                method: Method::Stop,
+                method: GuardMethod::Stop,
                 arguments: &[],
             };
             let used = doc.check_proof(verifier.as_ref(), &request, &proof)?;

@@ -5,48 +5,10 @@
 //! byte cannot move from one field to the next, and `("ab", "c")` differs from `("a", "bc")`. The
 //! layout is: context, engine identity, method, signer, count, arguments ..., nonce.
 
+use fs_kernel_guard::GuardMethod;
+
 /// The exact context string. A signature for anything else does not fit.
 pub const CONTEXT: &str = "FreeSynergy.Messenger guard device proof v1";
-
-/// The method a proof is for.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Method {
-    /// `Guard.invite`.
-    Invite,
-    /// `Guard.release`.
-    Release,
-    /// `Guard.revoke`.
-    Revoke,
-    /// `Guard.stop`.
-    Stop,
-    /// `Guard.reopen`.
-    Reopen,
-    /// `MessageAction.decide`.
-    Decide,
-    /// `Guard.uninvite`.
-    Uninvite,
-    /// Local enrolment: add a device key.
-    AddDevice,
-    /// Local enrolment: take a device key away.
-    RemoveDevice,
-}
-
-impl Method {
-    /// Its name in the signed bytes.
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Invite => "invite",
-            Self::Release => "release",
-            Self::Revoke => "revoke",
-            Self::Stop => "stop",
-            Self::Reopen => "reopen",
-            Self::Decide => "decide",
-            Self::Uninvite => "uninvite",
-            Self::AddDevice => "addDevice",
-            Self::RemoveDevice => "removeDevice",
-        }
-    }
-}
 
 fn field(out: &mut Vec<u8>, bytes: &[u8]) -> Option<()> {
     out.extend_from_slice(&u32::try_from(bytes.len()).ok()?.to_be_bytes());
@@ -57,7 +19,7 @@ fn field(out: &mut Vec<u8>, bytes: &[u8]) -> Option<()> {
 /// The bytes a device signs. `None` if a field does not fit its length; that is refused.
 pub fn signed_bytes(
     engine: &[u8],
-    method: Method,
+    method: GuardMethod,
     signer: &str,
     arguments: &[&[u8]],
     nonce: &[u8],

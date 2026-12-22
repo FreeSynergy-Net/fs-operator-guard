@@ -21,9 +21,10 @@ use chrono::{DateTime, Duration, Utc};
 use ed25519_compact::{KeyPair, Seed};
 use fs_guard::{
     AiGrant, Arguments, Caller, DeviceVerifier, Ed25519Verifier, Gate, Guard, GuardConfig,
-    GuardEngine, GuardProof, LocalEnrolment, Method, OwnerOnly, Question, STATE_ID,
-    TursoGuardRepository, Verdict, decide_arguments, signed_bytes,
+    GuardEngine, GuardProof, LocalEnrolment, OwnerOnly, Question, STATE_ID, TursoGuardRepository,
+    Verdict, decide_arguments, signed_bytes,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_kernel_types::Clock;
 use fs_module_message_contract::refusal::DecisionRefusal;
 use fs_module_message_contract::{ToolCall, ToolCallDecision, ToolCallRisk};
@@ -106,7 +107,7 @@ impl World {
         let mut w = Self::fresh().await;
         w.enrolment.enrol_owner(&w.owner.public()).await.unwrap();
         w.identity = w.engine.engine_identity().await.unwrap();
-        let proof = w.owner.proof(&w.identity, Method::Reopen, &[]);
+        let proof = w.owner.proof(&w.identity, GuardMethod::Reopen, &[]);
         w.engine.reopen(&proof).await.unwrap();
         w
     }
@@ -173,14 +174,14 @@ impl World {
     pub async fn invite(&self, profile: &str) {
         let proof = self
             .owner
-            .proof(&self.identity, Method::Invite, &[profile.as_bytes()]);
+            .proof(&self.identity, GuardMethod::Invite, &[profile.as_bytes()]);
         self.engine.invite(profile, &proof).await.unwrap();
     }
 
     pub fn release_proof(&self, profile: &str, risk: &str) -> GuardProof {
         self.owner.proof(
             &self.identity,
-            Method::Release,
+            GuardMethod::Release,
             &[profile.as_bytes(), risk.as_bytes(), PROGRAM.as_bytes()],
         )
     }
@@ -198,11 +199,11 @@ impl World {
     }
 
     pub fn stop_proof(&self) -> GuardProof {
-        self.owner.proof(&self.identity, Method::Stop, &[])
+        self.owner.proof(&self.identity, GuardMethod::Stop, &[])
     }
 
     pub fn reopen_proof(&self) -> GuardProof {
-        self.owner.proof(&self.identity, Method::Reopen, &[])
+        self.owner.proof(&self.identity, GuardMethod::Reopen, &[])
     }
 
     /// `check` that has to come back as a question. Moves the clock past the retry pause first.

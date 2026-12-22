@@ -7,7 +7,8 @@ use std::sync::atomic::Ordering;
 use common::AI;
 use common::program::{Fixed, object};
 use common::rigs::Rig;
-use fs_guard::{Arguments, Caller, Gate, Guard, Method, Refusal, Sensitivity, Verdict};
+use fs_guard::{Arguments, Caller, Gate, Guard, Refusal, Sensitivity, Verdict};
+use fs_kernel_guard::GuardMethod;
 
 #[tokio::test]
 async fn a_stop_during_the_log_of_a_class_allow_is_not_answered_with_allow() {
@@ -26,7 +27,7 @@ async fn a_stop_during_the_log_of_a_class_allow_is_not_answered_with_allow() {
             .await
     });
     r.faulty.entered.notified().await;
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     r.faulty.go.notify_one();
     assert_eq!(checking.await.unwrap(), Verdict::Refuse(Refusal::Stopped));
 }
@@ -48,7 +49,7 @@ async fn a_stop_during_the_log_of_a_used_approval_is_not_answered_with_allow() {
     let checking =
         tokio::spawn(async move { engine.check(&caller, "message.delete", &input).await });
     r.faulty.entered.notified().await;
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     r.faulty.go.notify_one();
     assert_eq!(checking.await.unwrap(), Verdict::Refuse(Refusal::Stopped));
 }

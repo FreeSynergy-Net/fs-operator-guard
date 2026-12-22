@@ -9,18 +9,19 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 use common::rigs::Rig;
-use fs_guard::{Guard, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{Guard, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 
 async fn stall_then_reopen_with_a_stop_in_between() {
     let r = std::sync::Arc::new(Rig::open().await);
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     let (release, held) = mpsc::channel::<()>();
     let disk = tokio::task::spawn_blocking(move || {
         let _ = held.recv();
     });
     tokio::time::sleep(Duration::from_millis(50)).await;
 
-    let (engine, reopen) = (r.engine.clone(), r.proof(Method::Reopen));
+    let (engine, reopen) = (r.engine.clone(), r.proof(GuardMethod::Reopen));
     let reopening = tokio::spawn(async move { engine.reopen(&reopen).await });
     // The reopen waits on the disk to remove the marker; a stop comes in meanwhile.
     tokio::time::sleep(Duration::from_millis(100)).await;

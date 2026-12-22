@@ -8,9 +8,8 @@ use std::time::Duration;
 
 use common::rigs::{Rig, eventually};
 use common::{AI, World};
-use fs_guard::{
-    Gate, Guard, GuardConfig, GuardError, GuardRepository as _, Method, Refusal, Verdict,
-};
+use fs_guard::{Gate, Guard, GuardConfig, GuardError, GuardRepository as _, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 
 async fn stopped_rig() -> Rig {
     stopped_rig_with(|_| {}).await
@@ -18,7 +17,7 @@ async fn stopped_rig() -> Rig {
 
 async fn stopped_rig_with(tune: impl FnOnce(&mut GuardConfig)) -> Rig {
     let r = Rig::open_tuned(tune).await;
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     r
 }
 
@@ -36,14 +35,14 @@ async fn a_stop_behind_a_slow_reopen_is_not_lost_when_the_wait_for_the_lock_ends
     r.faulty.hold_load.store(true, Ordering::SeqCst);
     let (engine, invite) = (
         r.engine.clone(),
-        r.owner.proof(&r.identity, Method::Invite, &[b"x"]),
+        r.owner.proof(&r.identity, GuardMethod::Invite, &[b"x"]),
     );
     let busy = tokio::spawn(async move { engine.invite("x", &invite).await });
     r.faulty.entered.notified().await;
-    let (engine, reopen) = (r.engine.clone(), r.proof(Method::Reopen));
+    let (engine, reopen) = (r.engine.clone(), r.proof(GuardMethod::Reopen));
     let reopening = tokio::spawn(async move { engine.reopen(&reopen).await });
     tokio::time::sleep(Duration::from_millis(20)).await;
-    let (engine, stop) = (r.engine.clone(), r.proof(Method::Stop));
+    let (engine, stop) = (r.engine.clone(), r.proof(GuardMethod::Stop));
     let stopping = tokio::spawn(async move { engine.stop(&stop).await });
     tokio::time::sleep(Duration::from_millis(20)).await;
     // Each step takes STEP: together more than the stop waits for the lock (2 x WAIT).
@@ -88,10 +87,10 @@ async fn a_stop_behind_a_slow_reopen_is_not_lost_when_the_wait_for_the_lock_ends
 async fn nothing_gets_in_between_the_end_of_a_reopen_and_the_stop_that_came_during_it() {
     let r = stopped_rig().await;
     r.faulty.hold_save.store(true, Ordering::SeqCst);
-    let (engine, reopen) = (r.engine.clone(), r.proof(Method::Reopen));
+    let (engine, reopen) = (r.engine.clone(), r.proof(GuardMethod::Reopen));
     let reopening = tokio::spawn(async move { engine.reopen(&reopen).await });
     r.faulty.entered.notified().await;
-    let (engine, stop) = (r.engine.clone(), r.proof(Method::Stop));
+    let (engine, stop) = (r.engine.clone(), r.proof(GuardMethod::Stop));
     let stopping = tokio::spawn(async move { engine.stop(&stop).await });
     tokio::time::sleep(Duration::from_millis(100)).await;
     // The reopen goes on to its log entry, where it waits: the stop has not been written yet.

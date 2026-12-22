@@ -8,7 +8,8 @@ use std::sync::atomic::Ordering;
 
 use common::rigs::{Faulty, Rig, config_in, engine_over, eventually};
 use common::{AI, World};
-use fs_guard::{Gate, Guard, GuardError, GuardMode, GuardRepository, Method, Refusal, Verdict};
+use fs_guard::{Gate, Guard, GuardError, GuardMode, GuardRepository, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_objects::TursoStore;
 
 /// As after a restart: only the store's files and the marker stay.
@@ -60,7 +61,7 @@ async fn an_unwritten_stop_survives_a_restart_with_nothing_coming_back() {
     let r = Rig::open().await;
     assert!(matches!(r.read_check().await, Verdict::Allow(_)));
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
-    let stop = r.proof(Method::Stop);
+    let stop = r.proof(GuardMethod::Stop);
     let report = r.engine.stop(&stop).await.unwrap();
     assert!(report.not_persisted.is_some());
     assert_eq!(report.not_marked, None, "the marker went to disk");
@@ -97,7 +98,7 @@ async fn an_unwritten_stop_survives_a_restart_with_nothing_coming_back() {
     // Only a written reopen takes the marker away.
     let marker = config_in(rest.dir.path()).stop_marker;
     assert!(marker.exists());
-    let reopen = rest.owner.proof(&rest.identity, Method::Reopen, &[]);
+    let reopen = rest.owner.proof(&rest.identity, GuardMethod::Reopen, &[]);
     engine.reopen(&reopen).await.unwrap();
     assert!(!marker.exists());
     drop(rest.enrolment);
@@ -143,11 +144,16 @@ async fn a_marker_with_unreadable_content_is_still_a_stop() {
 #[tokio::test]
 async fn a_written_stop_keeps_its_marker_and_a_failed_reopen_too() {
     let r = Rig::open().await;
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     let marker = config_in(r.dir.path()).stop_marker;
     assert!(marker.exists(), "until a written reopen");
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
-    assert!(r.engine.reopen(&r.proof(Method::Reopen)).await.is_err());
+    assert!(
+        r.engine
+            .reopen(&r.proof(GuardMethod::Reopen))
+            .await
+            .is_err()
+    );
     assert!(marker.exists());
     assert_eq!(r.engine.state().await.mode, GuardMode::Stopped);
 }
@@ -156,7 +162,7 @@ async fn a_written_stop_keeps_its_marker_and_a_failed_reopen_too() {
 async fn any_write_that_carries_the_stop_clears_it_and_one_that_does_not_cannot() {
     let r = Rig::open().await;
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
-    let stop = r.proof(Method::Stop);
+    let stop = r.proof(GuardMethod::Stop);
     r.engine.stop(&stop).await.unwrap();
     assert!(r.engine.stop_unwritten());
     r.faulty.fail_writes.store(false, Ordering::SeqCst);
@@ -166,7 +172,10 @@ async fn any_write_that_carries_the_stop_clears_it_and_one_that_does_not_cannot(
     let record = faulty.real.load().await.unwrap().unwrap();
     assert_eq!(World::doc_mode(&record), "stopped");
     // What was written holds the used proof too: it does not replay, whatever memory says.
-    r.engine.reopen(&r.proof(Method::Reopen)).await.unwrap();
+    r.engine
+        .reopen(&r.proof(GuardMethod::Reopen))
+        .await
+        .unwrap();
     assert!(matches!(
         r.engine.stop(&stop).await,
         Err(GuardError::Refused(Refusal::Replayed))

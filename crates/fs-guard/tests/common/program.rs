@@ -5,9 +5,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use async_trait::async_trait;
 use fs_guard::{
-    AiGrant, Arguments, Caller, Gate, GuardError, Method, ObjectRef, Sensitivity,
-    SensitivityLookup, Verdict, program_of,
+    AiGrant, Arguments, Caller, Gate, GuardError, ObjectRef, Sensitivity, SensitivityLookup,
+    Verdict, program_of,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::ToolCallRisk;
 
 use super::{AI, PROGRAM, World};
@@ -54,7 +55,7 @@ impl World {
         };
         let proof = self.owner.proof(
             &self.identity,
-            Method::Release,
+            GuardMethod::Release,
             &[
                 profile.as_bytes(),
                 risk_word(risk).as_bytes(),

@@ -5,7 +5,8 @@ mod common;
 use std::fmt::Write as _;
 
 use common::{AI, Device, FRIEND, World, args, listen, next_call, refused_as, silence};
-use fs_guard::{Guard, Method};
+use fs_guard::Guard;
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::refusal::DecisionRefusal as P;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallState};
 #[tokio::test]
@@ -54,7 +55,7 @@ async fn a_signer_who_was_not_asked_answers_not_asked_and_no_event_follows() {
     });
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment

@@ -63,5 +63,5 @@ pub use repo::{GuardRepository, STATE_ID, TursoGuardRepository};
 pub use risk::can_be_released;
 pub use secret_name::is_secret_name;
 pub use sensitivity::{ObjectRef, Sensitivity, SensitivityLookup};
-pub use signed::{CONTEXT, Method, decide_arguments, signed_bytes};
+pub use signed::{CONTEXT, decide_arguments, signed_bytes};
 pub use table::{CapabilityRule, action_capability, capability_rule, provisional_table};

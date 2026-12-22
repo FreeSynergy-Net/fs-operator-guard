@@ -6,7 +6,8 @@ use std::fmt::Write as _;
 use std::sync::Arc;
 
 use common::{AI, Device, FRIEND, OWNER, World};
-use fs_guard::{Gate, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{Gate, Guard, GuardError, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use serde_json::json;
 #[tokio::test]
 async fn only_the_owner_may_pull_it_or_open_it_and_not_a_person_with_a_key_of_their_own() {
@@ -18,7 +19,7 @@ async fn only_the_owner_may_pull_it_or_open_it_and_not_a_person_with_a_key_of_th
     });
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -28,7 +29,7 @@ async fn only_the_owner_may_pull_it_or_open_it_and_not_a_person_with_a_key_of_th
 
     let refused = w
         .engine
-        .stop(&friend.proof(&w.identity, Method::Stop, &[]))
+        .stop(&friend.proof(&w.identity, GuardMethod::Stop, &[]))
         .await;
     assert!(matches!(
         refused,
@@ -43,7 +44,7 @@ async fn only_the_owner_may_pull_it_or_open_it_and_not_a_person_with_a_key_of_th
     w.engine.stop(&w.stop_proof()).await.unwrap();
     let refused = w
         .engine
-        .reopen(&friend.proof(&w.identity, Method::Reopen, &[]))
+        .reopen(&friend.proof(&w.identity, GuardMethod::Reopen, &[]))
         .await;
     assert!(matches!(
         refused,
@@ -68,7 +69,7 @@ async fn an_ai_can_neither_pull_it_nor_open_it_even_with_a_key_and_as_owner_by_a
     .await;
     let refused = w
         .engine
-        .stop(&ai.proof(&w.identity, Method::Stop, &[]))
+        .stop(&ai.proof(&w.identity, GuardMethod::Stop, &[]))
         .await;
     assert!(
         matches!(refused, Err(GuardError::Refused(Refusal::SignerIsAi))),
@@ -77,7 +78,7 @@ async fn an_ai_can_neither_pull_it_nor_open_it_even_with_a_key_and_as_owner_by_a
     w.engine.stop(&w.stop_proof()).await.unwrap();
     let refused = w
         .engine
-        .reopen(&ai.proof(&w.identity, Method::Reopen, &[]))
+        .reopen(&ai.proof(&w.identity, GuardMethod::Reopen, &[]))
         .await;
     assert!(
         matches!(refused, Err(GuardError::Refused(Refusal::SignerIsAi))),
@@ -111,13 +112,13 @@ async fn it_works_with_no_messenger_at_all() {
     enrolment.enrol_owner(&owner.public()).await.unwrap();
     let identity = engine.engine_identity().await.unwrap();
     engine
-        .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(engine.state().await.mode, GuardMode::Open);
 
     let report = engine
-        .stop(&owner.proof(&identity, Method::Stop, &[]))
+        .stop(&owner.proof(&identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     assert!(!report.messenger_attached, "said, not hidden");
@@ -125,14 +126,14 @@ async fn it_works_with_no_messenger_at_all() {
     assert_eq!(engine.state().await.mode, GuardMode::Stopped);
     // And nobody can be asked without a messenger, so nothing gets through that way either.
     engine
-        .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
-    let proof = owner.proof(&identity, Method::Invite, &[AI.as_bytes()]);
+    let proof = owner.proof(&identity, GuardMethod::Invite, &[AI.as_bytes()]);
     engine.invite(AI, &proof).await.unwrap();
     let release = owner.proof(
         &identity,
-        Method::Release,
+        GuardMethod::Release,
         &[AI.as_bytes(), b"readsOnly", b"message"],
     );
     let grant = fs_guard::AiGrant {

@@ -8,7 +8,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use common::rigs::{Faulty, config_in};
 use common::{Device, OWNER, TestClock, encrypted};
-use fs_guard::{DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, Method, OwnerOnly};
+use fs_guard::{DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, OwnerOnly};
+use fs_kernel_guard::GuardMethod;
 use fs_objects::TursoStore;
 
 /// Ed25519, until it is told to panic.
@@ -52,14 +53,14 @@ async fn a_stop_whose_judge_panics_is_still_a_stop_after_a_restart() {
     enrolment.enrol_owner(&owner.public()).await.unwrap();
     let identity = engine.engine_identity().await.unwrap();
     engine
-        .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(engine.state().await.mode, GuardMode::Open);
 
     breaks.0.store(true, Ordering::SeqCst);
     let pulled = engine
-        .stop(&owner.proof(&identity, Method::Stop, &[]))
+        .stop(&owner.proof(&identity, GuardMethod::Stop, &[]))
         .await;
     breaks.0.store(false, Ordering::SeqCst);
     assert!(pulled.is_ok() || pulled.is_err(), "either way it ends");
@@ -89,7 +90,7 @@ async fn a_stop_whose_judge_panics_is_still_a_stop_after_a_restart() {
     assert_eq!(engine.state().await.mode, GuardMode::Stopped);
     // A written reopen still works: nothing stays held for good.
     engine
-        .reopen(&owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(engine.state().await.mode, GuardMode::Open);

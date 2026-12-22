@@ -3,7 +3,8 @@
 mod common;
 
 use common::{AI, PROGRAM, World, args};
-use fs_guard::{AiGrant, Guard, GuardError, Method, Refusal, Verdict};
+use fs_guard::{AiGrant, Guard, GuardError, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::ToolCallRisk as R;
 
 const DENIED: Verdict = Verdict::Refuse(Refusal::NotReleased);
@@ -38,7 +39,7 @@ async fn a_release_signed_with_the_old_destination_field_is_refused() {
     let old_field: &[u8] = b"this device only";
     let old = w.owner.proof(
         &w.identity,
-        Method::Release,
+        GuardMethod::Release,
         &[AI.as_bytes(), b"readsOnly", PROGRAM.as_bytes(), old_field],
     );
     let refused = w.engine.release(&grant(PROGRAM), &old).await;
@@ -54,7 +55,7 @@ async fn a_release_must_name_a_program() {
     let w = World::with_ai().await;
     let proof = w.owner.proof(
         &w.identity,
-        Method::Release,
+        GuardMethod::Release,
         &[AI.as_bytes(), b"readsOnly", b""],
     );
     let refused = w.engine.release(&grant(""), &proof).await;
@@ -81,7 +82,7 @@ async fn revoke_takes_every_program_and_a_program_revoke_only_its_own() {
     w.release_in(AI, R::ReadsOnly, "account").await.unwrap();
     let proof = w.owner.proof(
         &w.identity,
-        Method::Revoke,
+        GuardMethod::Revoke,
         &[AI.as_bytes(), PROGRAM.as_bytes()],
     );
     w.engine.revoke_program(AI, PROGRAM, &proof).await.unwrap();
@@ -92,7 +93,7 @@ async fn revoke_takes_every_program_and_a_program_revoke_only_its_own() {
     ));
     let all = w
         .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+        .proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     w.engine.revoke(AI, &all).await.unwrap();
     assert_eq!(w.read("account.list", args("/")).await, DENIED);
 }
@@ -101,9 +102,11 @@ async fn revoke_takes_every_program_and_a_program_revoke_only_its_own() {
 async fn a_program_revoke_signed_for_another_program_is_refused() {
     let w = World::with_ai().await;
     w.release_default(R::ReadsOnly).await;
-    let proof = w
-        .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b"account"]);
+    let proof = w.owner.proof(
+        &w.identity,
+        GuardMethod::Revoke,
+        &[AI.as_bytes(), b"account"],
+    );
     let refused = w.engine.revoke_program(AI, PROGRAM, &proof).await;
     assert!(matches!(
         refused,
@@ -124,7 +127,7 @@ async fn a_program_revoke_cancels_only_that_programs_open_questions() {
     let gone = w.ask("message.delete", args("/m")).await;
     let proof = w.owner.proof(
         &w.identity,
-        Method::Revoke,
+        GuardMethod::Revoke,
         &[AI.as_bytes(), PROGRAM.as_bytes()],
     );
     w.engine.revoke_program(AI, PROGRAM, &proof).await.unwrap();

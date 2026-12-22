@@ -100,9 +100,11 @@ async fn revoke_cancels_what_is_open_also_an_approval() {
         .owner
         .decide(&w.identity, q.message, &q.call, "allow-once");
     w.world.decide(q.conversation, q.message, d).await.unwrap();
-    let proof = w
-        .owner
-        .proof(&w.identity, fs_guard::Method::Revoke, &[AI.as_bytes(), b""]);
+    let proof = w.owner.proof(
+        &w.identity,
+        fs_kernel_guard::GuardMethod::Revoke,
+        &[AI.as_bytes(), b""],
+    );
     w.engine.revoke(AI, &proof).await.unwrap();
     assert_eq!(w.shown(&q).await.outcome, ToolCallOutcome::Cancelled);
     assert!(!matches!(

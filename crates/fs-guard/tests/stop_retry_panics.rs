@@ -8,14 +8,15 @@ use std::time::Duration;
 
 use common::World;
 use common::rigs::{Rig, eventually};
-use fs_guard::{Guard, GuardMode, GuardRepository, Method};
+use fs_guard::{Guard, GuardMode, GuardRepository};
+use fs_kernel_guard::GuardMethod;
 
 #[tokio::test]
 async fn a_save_that_panics_does_not_end_the_retries() {
     let r = Rig::open().await;
     r.faulty.panic_saves.store(true, Ordering::SeqCst);
     r.engine
-        .stop(&r.owner.proof(&r.identity, Method::Stop, &[]))
+        .stop(&r.owner.proof(&r.identity, GuardMethod::Stop, &[]))
         .await
         .unwrap();
     // Let the retry task run into the panic a few times.

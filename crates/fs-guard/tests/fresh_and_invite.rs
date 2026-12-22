@@ -3,7 +3,8 @@
 mod common;
 
 use common::{AI, FRIEND, OTHER_AI, OWNER, World, args};
-use fs_guard::{AiGrant, Gate, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{AiGrant, Gate, Guard, GuardError, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{SenderKind, ToolCallRisk};
 
 #[tokio::test]
@@ -61,7 +62,7 @@ async fn an_invitation_needs_a_signature_of_the_person_for_exactly_this_profile(
     let w = World::open().await;
     let for_other = w
         .owner
-        .proof(&w.identity, Method::Invite, &[OTHER_AI.as_bytes()]);
+        .proof(&w.identity, GuardMethod::Invite, &[OTHER_AI.as_bytes()]);
     let refused = w.engine.invite(AI, &for_other).await;
     assert!(matches!(
         refused,
@@ -75,7 +76,7 @@ async fn a_person_with_a_device_cannot_be_invited_as_an_ai() {
     let w = World::open().await;
     let proof = w
         .owner
-        .proof(&w.identity, Method::Invite, &[OWNER.as_bytes()]);
+        .proof(&w.identity, GuardMethod::Invite, &[OWNER.as_bytes()]);
     let refused = w.engine.invite(OWNER, &proof).await;
     assert!(matches!(
         refused,
@@ -89,7 +90,7 @@ async fn invite_and_release_are_refused_while_stopped() {
     w.engine.stop(&w.stop_proof()).await.unwrap();
     let proof = w
         .owner
-        .proof(&w.identity, Method::Invite, &[OTHER_AI.as_bytes()]);
+        .proof(&w.identity, GuardMethod::Invite, &[OTHER_AI.as_bytes()]);
     assert!(matches!(
         w.engine.invite(OTHER_AI, &proof).await,
         Err(GuardError::Refused(Refusal::Stopped))

@@ -6,7 +6,8 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 use common::rigs::Rig;
-use fs_guard::{Guard, Method, Refusal, Verdict};
+use fs_guard::{Guard, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::SenderKind;
 #[tokio::test]
 async fn a_stalled_guard_store_does_not_stall_messenger_writes() {
@@ -66,7 +67,7 @@ async fn the_last_look_before_a_class_allow() {
             .await
     });
     r.faulty.entered.notified().await;
-    let (engine, proof) = (r.engine.clone(), r.proof(Method::Stop));
+    let (engine, proof) = (r.engine.clone(), r.proof(GuardMethod::Stop));
     let stopping = tokio::spawn(async move { engine.stop(&proof).await });
     tokio::time::sleep(Duration::from_millis(20)).await;
     r.faulty.go.notify_one();
@@ -92,7 +93,7 @@ async fn the_last_look_before_an_approval_is_used() {
     let checking =
         tokio::spawn(async move { engine.check(&caller, "message.delete", &moved).await });
     r.faulty.entered.notified().await;
-    let (engine, proof) = (r.engine.clone(), r.proof(Method::Stop));
+    let (engine, proof) = (r.engine.clone(), r.proof(GuardMethod::Stop));
     let stopping = tokio::spawn(async move { engine.stop(&proof).await });
     tokio::time::sleep(Duration::from_millis(20)).await;
     r.faulty.go.notify_one();

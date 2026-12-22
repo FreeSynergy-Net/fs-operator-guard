@@ -3,7 +3,8 @@
 mod common;
 
 use common::{Device, OWNER};
-use fs_guard::{CONTEXT, DeviceVerifier, Ed25519Verifier, Method, signed_bytes};
+use fs_guard::{CONTEXT, DeviceVerifier, Ed25519Verifier, signed_bytes};
+use fs_kernel_guard::GuardMethod;
 use std::fmt::Write as _;
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().fold(String::new(), |mut s, b| {
@@ -71,7 +72,7 @@ fn the_signed_bytes_are_exactly_these() {
     assert_eq!(CONTEXT, "FreeSynergy.Messenger guard device proof v1");
     let bytes = signed_bytes(
         &[0xee; 2],
-        Method::Release,
+        GuardMethod::Release,
         "me",
         &[b"ai", b"changes"],
         b"nn",
@@ -93,7 +94,7 @@ fn the_signed_bytes_are_exactly_these() {
     assert_eq!(bytes, expected);
     // A fixed vector too, so that the helper above cannot drift along with the code.
     assert_eq!(
-        hex(&signed_bytes(b"E", Method::Stop, "s", &[], b"N").unwrap()),
+        hex(&signed_bytes(b"E", GuardMethod::Stop, "s", &[], b"N").unwrap()),
         concat!(
             "0000002b",
             "46726565 53796e65 7267792e 4d657373 656e6765 72206775 61726420 64657669 63652070 726f6f66 2076 31",
@@ -110,7 +111,7 @@ fn the_signed_bytes_are_exactly_these() {
 #[test]
 fn fields_cannot_be_shifted_into_each_other() {
     let sign = |engine: &[u8], signer: &str, arguments: &[&[u8]], nonce: &[u8]| {
-        signed_bytes(engine, Method::Release, signer, arguments, nonce).unwrap()
+        signed_bytes(engine, GuardMethod::Release, signer, arguments, nonce).unwrap()
     };
     assert_ne!(
         sign(b"e", "s", &[b"ab", b"c"], b"n"),

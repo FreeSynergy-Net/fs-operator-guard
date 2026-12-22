@@ -4,7 +4,8 @@
 mod common;
 
 use common::{AI, World};
-use fs_guard::{Guard, GuardError, Method, ObjectRef, Refusal};
+use fs_guard::{Guard, GuardError, ObjectRef, Refusal};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::ToolCallRisk as R;
 
 async fn two_releases() -> World {
@@ -20,7 +21,7 @@ async fn a_program_of_whitespace_revokes_nothing_and_is_an_error() {
     for program in [" ", "\t", "  ", " message", "message ", "\u{a0}"] {
         let proof = w.owner.proof(
             &w.identity,
-            Method::Revoke,
+            GuardMethod::Revoke,
             &[AI.as_bytes(), program.as_bytes()],
         );
         let refused = w.engine.revoke_program(AI, program, &proof).await;
@@ -37,7 +38,7 @@ async fn only_the_empty_field_means_every_program_and_it_is_signed_so() {
     let w = two_releases().await;
     let proof = w
         .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+        .proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     w.engine.revoke_program(AI, "", &proof).await.unwrap();
     assert!(w.engine.state().await.grants.is_empty(), "expected empty");
 }

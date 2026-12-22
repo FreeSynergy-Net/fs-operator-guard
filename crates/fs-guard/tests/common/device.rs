@@ -5,7 +5,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use chrono::{DateTime, Duration, Utc};
 use ed25519_compact::{KeyPair, Seed};
-use fs_guard::{GuardProof, Method, decide_arguments, signed_bytes};
+use fs_guard::{GuardProof, decide_arguments, signed_bytes};
+use fs_kernel_guard::GuardMethod;
 use fs_kernel_types::Clock;
 use fs_module_message_contract::{ToolCall, ToolCallDecision};
 use fs_objects::ObjectId;
@@ -60,7 +61,7 @@ impl Device {
     }
 
     /// A proof of `method` over `arguments` for this engine.
-    pub fn proof(&self, engine: &[u8], method: Method, arguments: &[&[u8]]) -> GuardProof {
+    pub fn proof(&self, engine: &[u8], method: GuardMethod, arguments: &[&[u8]]) -> GuardProof {
         let nonce = self.fresh_nonce();
         let bytes = signed_bytes(engine, method, &self.person, arguments, &nonce).unwrap();
         GuardProof {
@@ -86,7 +87,8 @@ impl Device {
             &call.arguments_digest,
             &revision,
         );
-        let bytes = signed_bytes(engine, Method::Decide, &self.person, &arguments, &[]).unwrap();
+        let bytes =
+            signed_bytes(engine, GuardMethod::Decide, &self.person, &arguments, &[]).unwrap();
         ToolCallDecision {
             tool_call: call.id.clone(),
             option: option.to_string(),

@@ -18,8 +18,8 @@ use crate::error::{GuardError, Refusal};
 use crate::identity::id_key;
 use crate::log::GuardLogEntry;
 use crate::model::{GuardProof, StopReport};
-use crate::signed::Method;
 use crate::state::{DeviceChange, GuardDoc};
+use fs_kernel_guard::GuardMethod;
 
 /// The local way in for device keys. Public keys only.
 pub struct LocalEnrolment {
@@ -109,7 +109,7 @@ impl LocalEnrolment {
 
     async fn owner_signed<F>(
         &self,
-        method: Method,
+        method: GuardMethod,
         person: &str,
         public_key: &[u8],
         proof: &GuardProof,
@@ -146,7 +146,7 @@ impl LocalEnrolment {
         let mut cancelled = vec![];
         let doc = self
             .owner_signed(
-                Method::AddDevice,
+                GuardMethod::AddDevice,
                 person,
                 public_key,
                 proof,
@@ -178,7 +178,7 @@ impl LocalEnrolment {
         let owner = self.engine.config.owner.clone();
         let (who, public) = (id_key(person), hex(public_key));
         self.owner_signed(
-            Method::RemoveDevice,
+            GuardMethod::RemoveDevice,
             person,
             public_key,
             proof,

@@ -10,7 +10,8 @@ use std::time::{Duration, Instant};
 use async_trait::async_trait;
 use common::rigs::{Rig, eventually};
 use common::{Cannot, Turns};
-use fs_guard::{Guard, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{Guard, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::TurnStopOutcome;
 use tokio::sync::Notify;
 struct Counts(Arc<Notify>);
@@ -35,7 +36,7 @@ fn with_provider(r: &Rig) -> Arc<Notify> {
 async fn a_hanging_read_cannot_hold_up_the_stop_the_latch_is_first_and_providers_are_asked() {
     let r = Rig::open().await;
     let asked = with_provider(&r);
-    let proof = r.proof(Method::Stop);
+    let proof = r.proof(GuardMethod::Stop);
     r.faulty.hang_loads.store(true, Ordering::SeqCst);
     let engine = r.engine.clone();
     let started = Instant::now();
@@ -73,7 +74,7 @@ async fn a_hanging_save_cannot_hold_up_the_stop() {
     let asked = with_provider(&r);
     r.faulty.hang_saves.store(true, Ordering::SeqCst);
     let started = Instant::now();
-    let report = r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    let report = r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     assert!(
         started.elapsed() < Duration::from_secs(4),
         "{:?}",
@@ -89,7 +90,7 @@ async fn a_hanging_save_cannot_hold_up_the_stop() {
 async fn a_caller_that_walks_away_does_not_take_the_stop_with_it() {
     let r = Rig::open().await;
     let asked = with_provider(&r);
-    let proof = r.proof(Method::Stop);
+    let proof = r.proof(GuardMethod::Stop);
     r.faulty.hang_saves.store(true, Ordering::SeqCst);
     {
         // The future is dropped at its first wait.
@@ -116,7 +117,7 @@ async fn a_panic_in_one_step_takes_no_other_step_with_it() {
     let asked = with_provider(&r);
     r.faulty.panic_saves.store(true, Ordering::SeqCst);
     r.faulty.panic_appends.store(true, Ordering::SeqCst);
-    let report = r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    let report = r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     assert!(report.not_persisted.is_some());
     assert!(report.not_logged.is_some());
     asked.notified().await;
@@ -129,7 +130,7 @@ async fn a_check_on_a_latched_engine_does_not_wait_for_the_store() {
     let r = Rig::open().await;
     r.faulty.hang_saves.store(true, Ordering::SeqCst);
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
-    r.engine.stop(&r.proof(Method::Stop)).await.unwrap();
+    r.engine.stop(&r.proof(GuardMethod::Stop)).await.unwrap();
     r.faulty.hang_loads.store(true, Ordering::SeqCst);
     let started = Instant::now();
     for _ in 0..20 {
@@ -145,7 +146,7 @@ async fn a_check_on_a_latched_engine_does_not_wait_for_the_store() {
 #[tokio::test]
 async fn a_bad_proof_with_a_readable_state_takes_the_latch_back_and_no_answer_does_not() {
     let r = Rig::open().await;
-    let mut bad = r.proof(Method::Stop);
+    let mut bad = r.proof(GuardMethod::Stop);
     bad.proof[0] ^= 1;
     assert!(r.engine.stop(&bad).await.is_err());
     assert!(matches!(r.read_check().await, Verdict::Allow(_)));

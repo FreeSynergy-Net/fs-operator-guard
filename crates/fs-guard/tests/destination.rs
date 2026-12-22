@@ -182,9 +182,11 @@ async fn calls_shown_together_ask_the_source_once() {
         asked(&w, args(path)).await;
     }
     says.asked.lock().unwrap().clear();
-    let proof = w
-        .owner
-        .proof(&w.identity, fs_guard::Method::Revoke, &[AI.as_bytes(), b""]);
+    let proof = w.owner.proof(
+        &w.identity,
+        fs_kernel_guard::GuardMethod::Revoke,
+        &[AI.as_bytes(), b""],
+    );
     fs_guard::Guard::revoke(&*w.engine, AI, &proof)
         .await
         .unwrap();

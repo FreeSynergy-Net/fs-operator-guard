@@ -3,7 +3,8 @@
 mod common;
 
 use common::{Device, FRIEND, OWNER, World, args};
-use fs_guard::{Allowance, Guard, Method, Question, Verdict};
+use fs_guard::{Allowance, Guard, Question, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallDecision, ToolCallOutcome, ToolCallRisk, ToolCallState};
 use serde_json::json;
 use std::fmt::Write as _;
@@ -170,7 +171,7 @@ async fn a_signer_other_than_the_person_asked_is_refused() {
     let friend = Device::new(FRIEND, 2);
     let proof = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), hex_of(&friend.public()).as_bytes()],
     );
     w.enrolment

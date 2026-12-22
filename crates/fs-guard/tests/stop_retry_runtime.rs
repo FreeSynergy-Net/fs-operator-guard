@@ -7,14 +7,15 @@ use std::sync::atomic::Ordering;
 
 use common::World;
 use common::rigs::{Rig, eventually};
-use fs_guard::{Guard, GuardRepository, Method};
+use fs_guard::{Guard, GuardRepository};
+use fs_kernel_guard::GuardMethod;
 
 #[tokio::test]
 async fn a_retry_task_lost_with_its_runtime_is_started_again() {
     let r = Rig::open().await;
     r.faulty.fail_writes.store(true, Ordering::SeqCst);
     let engine = r.engine.clone();
-    let proof = r.owner.proof(&r.identity, Method::Stop, &[]);
+    let proof = r.owner.proof(&r.identity, GuardMethod::Stop, &[]);
     // A helper runtime: the stop is pulled on it, the retry task starts there, and it ends.
     std::thread::spawn(move || {
         let helper = tokio::runtime::Builder::new_current_thread()

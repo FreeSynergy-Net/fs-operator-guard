@@ -3,7 +3,8 @@
 mod common;
 
 use common::{AI, Device, FRIEND, OWNER, World, args};
-use fs_guard::{Guard, GuardError, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{Guard, GuardError, GuardMode, Refusal, Verdict};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk, ToolCallState};
 use std::fmt::Write as _;
 
@@ -21,7 +22,7 @@ async fn a_person_without_a_working_key_can_stop_on_the_local_path() {
     let lost = Device::new(OWNER, 66);
     let refused = w
         .engine
-        .stop(&lost.proof(&w.identity, Method::Stop, &[]))
+        .stop(&lost.proof(&w.identity, GuardMethod::Stop, &[]))
         .await;
     assert!(matches!(
         refused,
@@ -54,7 +55,7 @@ async fn the_local_stop_cannot_open_and_reopen_always_needs_a_key() {
     let lost = Device::new(OWNER, 66);
     let refused = w
         .engine
-        .reopen(&lost.proof(&w.identity, Method::Reopen, &[]))
+        .reopen(&lost.proof(&w.identity, GuardMethod::Reopen, &[]))
         .await;
     assert!(matches!(
         refused,
@@ -73,7 +74,7 @@ async fn the_local_stop_works_on_a_program_that_has_no_state_yet() {
     w.enrolment.enrol_owner(&w.owner.public()).await.unwrap();
     let identity = w.engine.engine_identity().await.unwrap();
     w.engine
-        .reopen(&w.owner.proof(&identity, Method::Reopen, &[]))
+        .reopen(&w.owner.proof(&identity, GuardMethod::Reopen, &[]))
         .await
         .unwrap();
     assert_eq!(w.engine.state().await.mode, GuardMode::Open);
@@ -88,7 +89,7 @@ async fn the_owners_last_key_cannot_be_removed_and_enrolment_stays_shut() {
     });
     let proof = w.owner.proof(
         &w.identity,
-        Method::RemoveDevice,
+        GuardMethod::RemoveDevice,
         &[OWNER.as_bytes(), key.as_bytes()],
     );
     let before = w.record().await;
@@ -116,7 +117,7 @@ async fn another_persons_last_key_can_go() {
     });
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -125,7 +126,7 @@ async fn another_persons_last_key_can_go() {
         .unwrap();
     let remove = w.owner.proof(
         &w.identity,
-        Method::RemoveDevice,
+        GuardMethod::RemoveDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment

@@ -3,7 +3,8 @@
 mod common;
 
 use common::{AI, Device, FRIEND, OWNER, World, args};
-use fs_guard::{AiGrant, Guard, GuardError, Method, Refusal, Verdict, id_key};
+use fs_guard::{AiGrant, Guard, GuardError, Refusal, Verdict, id_key};
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk};
 use std::fmt::Write as _;
 fn hex(bytes: &[u8]) -> String {
@@ -22,7 +23,7 @@ async fn uninvite_takes_it_all_and_needs_who_invited_or_the_owner() {
     let key = hex(&friend.public());
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -33,7 +34,7 @@ async fn uninvite_takes_it_all_and_needs_who_invited_or_the_owner() {
         .engine
         .uninvite(
             AI,
-            &friend.proof(&w.identity, Method::Uninvite, &[AI.as_bytes()]),
+            &friend.proof(&w.identity, GuardMethod::Uninvite, &[AI.as_bytes()]),
         )
         .await;
     assert!(matches!(
@@ -43,7 +44,7 @@ async fn uninvite_takes_it_all_and_needs_who_invited_or_the_owner() {
 
     let proof = w
         .owner
-        .proof(&w.identity, Method::Uninvite, &[AI.as_bytes()]);
+        .proof(&w.identity, GuardMethod::Uninvite, &[AI.as_bytes()]);
     w.engine.uninvite(AI, &proof).await.unwrap();
     let state = w.engine.state().await;
     assert!(state.invited.is_empty(), "expected empty");
@@ -70,7 +71,7 @@ async fn a_persons_identity_wins_over_someone_elses_invitation_of_it() {
     let key = hex(&friend.public());
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[FRIEND.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -78,14 +79,14 @@ async fn a_persons_identity_wins_over_someone_elses_invitation_of_it() {
         .await
         .unwrap();
     // The friend invites Carol's profile.
-    let invite = friend.proof(&w.identity, Method::Invite, &[CAROL.as_bytes()]);
+    let invite = friend.proof(&w.identity, GuardMethod::Invite, &[CAROL.as_bytes()]);
     w.engine.invite(CAROL, &invite).await.unwrap();
 
     let carol = Device::new(CAROL, 4);
     let key = hex(&carol.public());
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[CAROL.as_bytes(), key.as_bytes()],
     );
     w.enrolment
@@ -97,7 +98,7 @@ async fn a_persons_identity_wins_over_someone_elses_invitation_of_it() {
         "the invitation yields"
     );
     // Carol signs as a person now, and cannot be invited again.
-    let invite = friend.proof(&w.identity, Method::Invite, &[CAROL.as_bytes()]);
+    let invite = friend.proof(&w.identity, GuardMethod::Invite, &[CAROL.as_bytes()]);
     assert!(matches!(
         w.engine.invite(CAROL, &invite).await,
         Err(GuardError::Refused(Refusal::IdentityConflict))
@@ -133,7 +134,7 @@ async fn identifiers_are_one_whatever_their_case() {
     let shouted = "HTTPS://LOCAL.INVALID/AI/Helper ";
     let invite = w
         .owner
-        .proof(&w.identity, Method::Invite, &[shouted.as_bytes()]);
+        .proof(&w.identity, GuardMethod::Invite, &[shouted.as_bytes()]);
     w.engine.invite(shouted, &invite).await.unwrap();
     assert_eq!(w.engine.state().await.invited, [id_key(shouted)]);
     assert_eq!(
@@ -146,7 +147,7 @@ async fn identifiers_are_one_whatever_their_case() {
     let key = hex(&ai.public());
     let add = w.owner.proof(
         &w.identity,
-        Method::AddDevice,
+        GuardMethod::AddDevice,
         &[AI.as_bytes(), key.as_bytes()],
     );
     assert!(matches!(
@@ -155,9 +156,11 @@ async fn identifiers_are_one_whatever_their_case() {
     ));
     // Nor the owner under another spelling.
     let shouting_owner = OWNER.to_uppercase();
-    let invite = w
-        .owner
-        .proof(&w.identity, Method::Invite, &[shouting_owner.as_bytes()]);
+    let invite = w.owner.proof(
+        &w.identity,
+        GuardMethod::Invite,
+        &[shouting_owner.as_bytes()],
+    );
     assert!(matches!(
         w.engine.invite(&shouting_owner, &invite).await,
         Err(GuardError::Refused(Refusal::IdentityConflict))
@@ -170,7 +173,7 @@ async fn identifiers_are_one_whatever_their_case() {
     let name = AI.to_uppercase();
     let proof = w.owner.proof(
         &w.identity,
-        Method::Release,
+        GuardMethod::Release,
         &[name.as_bytes(), b"readsOnly", b"message"],
     );
     w.engine.release(&grant, &proof).await.unwrap();

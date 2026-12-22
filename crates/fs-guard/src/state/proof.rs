@@ -13,14 +13,15 @@ use crate::digest::{single_use_key, unhex};
 use crate::error::Refusal;
 use crate::identity::id_key;
 use crate::model::GuardProof;
-use crate::signed::{Method, signed_bytes};
+use crate::signed::signed_bytes;
+use fs_kernel_guard::GuardMethod;
 
 const MIN_NONCE: usize = 16;
 const MAX_NONCE: usize = 64;
 
 /// What a proof has to be about.
 pub(crate) struct ProofRequest<'a> {
-    pub(crate) method: Method,
+    pub(crate) method: GuardMethod,
     pub(crate) arguments: &'a [&'a [u8]],
 }
 

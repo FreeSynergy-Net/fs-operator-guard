@@ -15,8 +15,8 @@ use crate::error::{GuardError, Refusal};
 use crate::identity::id_key;
 use crate::log::GuardLogEntry;
 use crate::model::{AiGrant, GuardMode, GuardProof, GuardState, StopReport};
-use crate::signed::Method;
 use crate::state::{GuardDoc, ProofRequest, check_program_argument};
+use fs_kernel_guard::GuardMethod;
 
 /// The arguments of `release`: the profile, and the risk by its contract name.
 pub(crate) fn risk_name(risk: fs_module_message_contract::ToolCallRisk) -> &'static str {
@@ -35,7 +35,7 @@ impl GuardEngine {
     /// `revoke` and `uninvite`: what hangs on a participant goes, and what is shown follows.
     async fn take_away(
         &self,
-        method: Method,
+        method: GuardMethod,
         profile: &str,
         program: &str,
         proof: &GuardProof,
@@ -46,7 +46,7 @@ impl GuardEngine {
         }
         let owner = self.config.owner.clone();
         let (key, signer) = (id_key(profile), id_key(&proof.signer));
-        let uninvite = method == Method::Uninvite;
+        let uninvite = method == GuardMethod::Uninvite;
         let event = if uninvite { "uninvite" } else { "revoke" };
         let mut entry = GuardLogEntry::new(event, &signer).about(&key);
         entry.program = id_key(program);
@@ -100,7 +100,7 @@ impl GuardEngine {
 
     pub(crate) async fn signed_change<F>(
         &self,
-        method: Method,
+        method: GuardMethod,
         arguments: &[&[u8]],
         proof: &GuardProof,
         entry: GuardLogEntry,
@@ -143,11 +143,17 @@ impl Guard for GuardEngine {
         let owner = self.config.owner.clone();
         let (key, signer) = (id_key(profile), id_key(&proof.signer));
         let entry = GuardLogEntry::new("invite", &signer).about(&key);
-        self.signed_change(Method::Invite, &[profile.as_bytes()], proof, entry, |doc| {
-            doc.check_invite(&key, &owner)?;
-            doc.apply_invite(&key, &signer, now);
-            Ok(())
-        })
+        self.signed_change(
+            GuardMethod::Invite,
+            &[profile.as_bytes()],
+            proof,
+            entry,
+            |doc| {
+                doc.check_invite(&key, &owner)?;
+                doc.apply_invite(&key, &signer, now);
+                Ok(())
+            },
+        )
         .await?;
         Ok(())
     }
@@ -173,7 +179,7 @@ impl Guard for GuardEngine {
             risk_name(grant.risk).as_bytes(),
             grant.program.as_bytes(),
         ];
-        self.signed_change(Method::Release, &arguments, proof, entry, |doc| {
+        self.signed_change(GuardMethod::Release, &arguments, proof, entry, |doc| {
             doc.check_release(&stored, &signer, &owner)?;
             doc.apply_grant(stored.clone());
             Ok(())
@@ -188,16 +194,18 @@ impl Guard for GuardEngine {
         program: &str,
         proof: &GuardProof,
     ) -> Result<(), GuardError> {
-        self.take_away(Method::Revoke, profile, program, proof)
+        self.take_away(GuardMethod::Revoke, profile, program, proof)
             .await
     }
 
     async fn revoke(&self, profile: &str, proof: &GuardProof) -> Result<(), GuardError> {
-        self.take_away(Method::Revoke, profile, "", proof).await
+        self.take_away(GuardMethod::Revoke, profile, "", proof)
+            .await
     }
 
     async fn uninvite(&self, profile: &str, proof: &GuardProof) -> Result<(), GuardError> {
-        self.take_away(Method::Uninvite, profile, "", proof).await
+        self.take_away(GuardMethod::Uninvite, profile, "", proof)
+            .await
     }
 
     async fn stop(&self, proof: &GuardProof) -> Result<StopReport, GuardError> {
@@ -210,7 +218,7 @@ impl Guard for GuardEngine {
         let _ops = self.lock_ops().await?;
         let mut doc = Self::writable(self.view().await)?;
         let request = ProofRequest {
-            method: Method::Reopen,
+            method: GuardMethod::Reopen,
             arguments: &[],
         };
         let used = doc.check_proof(self.verifier.as_ref(), &request, proof)?;

@@ -87,9 +87,11 @@ async fn revoke_takes_the_releases_of_this_participant_only() {
     w.invite(OTHER_AI).await;
     w.release(AI, R::ReadsOnly, "readsOnly").await;
     w.release(OTHER_AI, R::ReadsOnly, "readsOnly").await;
-    let proof = w
-        .owner
-        .proof(&w.identity, fs_guard::Method::Revoke, &[AI.as_bytes(), b""]);
+    let proof = w.owner.proof(
+        &w.identity,
+        fs_kernel_guard::GuardMethod::Revoke,
+        &[AI.as_bytes(), b""],
+    );
     w.engine.revoke(AI, &proof).await.unwrap();
     let state = w.engine.state().await;
     assert_eq!(

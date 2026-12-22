@@ -7,8 +7,9 @@ mod common;
 use common::program::{Fixed, object};
 use common::{AI, World, args};
 use fs_guard::{
-    Allowance, Arguments, Caller, Gate, Guard, Method, Question, Refusal, Sensitivity, Verdict,
+    Allowance, Arguments, Caller, Gate, Guard, Question, Refusal, Sensitivity, Verdict,
 };
+use fs_kernel_guard::GuardMethod;
 use fs_module_message_contract::{ToolCallChoice, ToolCallRisk as R};
 
 fn input(path: &str) -> Arguments {
@@ -124,7 +125,7 @@ async fn after_a_revoke_every_way_in_refuses() {
     let q = open_read_without_input(&w).await;
     let proof = w
         .owner
-        .proof(&w.identity, Method::Revoke, &[AI.as_bytes(), b""]);
+        .proof(&w.identity, GuardMethod::Revoke, &[AI.as_bytes(), b""]);
     w.engine.revoke(AI, &proof).await.unwrap();
     let denied = Verdict::Refuse(Refusal::NotReleased);
     assert!(matches!(revise(&w, &q, "/x").await, Verdict::Refuse(_)));
