@@ -100,7 +100,7 @@ impl Caller {
 pub enum Allowance {
     /// A release of this class. Nothing is recorded per call.
     Class(ToolCallRisk),
-    /// One `allowOnce` of exactly these arguments, used up now. Report the end with `Gate::finished`.
+    /// One `allowOnce` of exactly these arguments, used up now. Report the end with `CallCheck::finished`.
     Once {
         /// The engine's id of the call.
         call: String,

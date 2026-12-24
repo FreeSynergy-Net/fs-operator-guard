@@ -1,4 +1,4 @@
-//! [`Gate`] on the engine: where anyone who wants to act comes in.
+//! [`CallCheck`] on the engine: where anyone who wants to act comes in.
 //!
 //! Pattern: Facade over the pure `GuardDoc::evaluate`: read, evaluate, then do what it says
 //! under one lock, and look at the latch once more before anything is allowed. An `allowOnce` is used
@@ -12,7 +12,7 @@ use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk};
 use super::core::GuardEngine;
 use super::lookup_once::OnceLookup;
 use super::store_access::View;
-use crate::api::Gate;
+use crate::api::CallCheck;
 use crate::arguments::Arguments;
 use crate::error::Refusal;
 use crate::identity::id_key;
@@ -190,7 +190,7 @@ impl GuardEngine {
 }
 
 #[async_trait]
-impl Gate for GuardEngine {
+impl CallCheck for GuardEngine {
     async fn check(&self, caller: &Caller, capability: &str, arguments: &Arguments) -> Verdict {
         self.check_inner(caller, capability, arguments, None).await
     }

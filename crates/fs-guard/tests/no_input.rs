@@ -3,7 +3,7 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_guard::{Allowance, Arguments, Caller, Gate, Guard, Verdict, arguments_digest};
+use fs_guard::{Allowance, Arguments, CallCheck, Caller, Guard, Verdict, arguments_digest};
 use fs_module_message_contract::ToolCallRisk;
 use serde_json::json;
 #[tokio::test]

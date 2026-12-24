@@ -9,7 +9,7 @@ use std::time::Duration;
 use common::rigs::{Rig, eventually};
 use common::{AI, World};
 use fs_guard::{
-    Gate, Guard, GuardConfig, GuardError, GuardRepository as _, Method, Refusal, Verdict,
+    CallCheck, Guard, GuardConfig, GuardError, GuardRepository as _, Method, Refusal, Verdict,
 };
 
 async fn stopped_rig() -> Rig {

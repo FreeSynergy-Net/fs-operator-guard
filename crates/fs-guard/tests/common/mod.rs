@@ -20,7 +20,7 @@ use std::sync::{Arc, Mutex};
 use chrono::{DateTime, Duration, Utc};
 use ed25519_compact::{KeyPair, Seed};
 use fs_guard::{
-    AiGrant, Arguments, Caller, DeviceVerifier, Ed25519Verifier, Gate, Guard, GuardConfig,
+    AiGrant, Arguments, CallCheck, Caller, DeviceVerifier, Ed25519Verifier, Guard, GuardConfig,
     GuardEngine, GuardProof, LocalEnrolment, Method, OwnerOnly, Question, STATE_ID,
     TursoGuardRepository, Verdict, decide_arguments, signed_bytes,
 };

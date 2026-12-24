@@ -10,7 +10,7 @@ use std::time::Instant;
 use common::destination::{Hangs, Panics, Says, known};
 use common::{AI, World, args};
 use fs_guard::{
-    Arguments, Caller, Destination, DestinationLookup, Gate, NoDestinations, Question, Verdict,
+    Arguments, CallCheck, Caller, Destination, DestinationLookup, NoDestinations, Question, Verdict,
 };
 use fs_module_message_contract::ToolCallRisk as R;
 

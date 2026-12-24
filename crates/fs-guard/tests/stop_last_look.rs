@@ -7,7 +7,7 @@ use std::sync::atomic::Ordering;
 use common::AI;
 use common::program::{Fixed, object};
 use common::rigs::Rig;
-use fs_guard::{Arguments, Caller, Gate, Guard, Method, Refusal, Sensitivity, Verdict};
+use fs_guard::{Arguments, CallCheck, Caller, Guard, Method, Refusal, Sensitivity, Verdict};
 
 #[tokio::test]
 async fn a_stop_during_the_log_of_a_class_allow_is_not_answered_with_allow() {

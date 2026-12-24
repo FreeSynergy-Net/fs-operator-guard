@@ -9,7 +9,7 @@ use async_trait::async_trait;
 use common::rigs::Rig;
 use common::{AI, Cannot, Turns, World, args};
 use fs_guard::{
-    Allowance, Arguments, Caller, CapabilityRule, Gate, Guard, Verdict, capability_rule,
+    Allowance, Arguments, CallCheck, Caller, CapabilityRule, Guard, Verdict, capability_rule,
 };
 use fs_module_message_contract::{SenderKind, ToolCallOutcome, ToolCallRisk};
 #[tokio::test]

@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use common::{AI, Cannot, Turns, World, args};
-use fs_guard::{Gate, Guard, GuardMode, Refusal, Verdict};
+use fs_guard::{CallCheck, Guard, GuardMode, Refusal, Verdict};
 use fs_module_message_contract::{
     ToolCall, ToolCallKind, ToolCallOutcome, ToolCallState, TurnStopOutcome,
 };

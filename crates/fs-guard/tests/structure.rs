@@ -52,7 +52,7 @@ fn nobody_outside_can_build_the_capabilities_or_reach_a_guard_from_a_gate() {
     let fine = check(
         &dir,
         &target,
-        "pub fn f(g: &dyn fs_guard::Gate) -> &dyn fs_guard::Gate { g }\n",
+        "pub fn f(g: &dyn fs_guard::CallCheck) -> &dyn fs_guard::CallCheck { g }\n",
     );
     assert!(
         fine.status.success(),
@@ -71,12 +71,12 @@ fn nobody_outside_can_build_the_capabilities_or_reach_a_guard_from_a_gate() {
             "cannot construct `GuardEngine` with struct literal syntax due to private field",
         ),
         (
-            "pub async fn f(g: &dyn fs_guard::Gate) { let _ = g.state().await; }\n",
-            "a `Gate` must have no `Guard` method",
+            "pub async fn f(g: &dyn fs_guard::CallCheck) { let _ = g.state().await; }\n",
+            "a `CallCheck` must have no `Guard` method",
             "error[E0599]",
         ),
         (
-            "use fs_guard::Gate;\npub async fn f(g: &dyn Gate, c: &fs_guard::Caller, a: &fs_guard::Arguments) { let _ = g.check(c, \"x\", a, fs_module_message_contract::ToolCallRisk::ReadsOnly).await; }\n",
+            "use fs_guard::CallCheck;\npub async fn f(g: &dyn CallCheck, c: &fs_guard::Caller, a: &fs_guard::Arguments) { let _ = g.check(c, \"x\", a, fs_module_message_contract::ToolCallRisk::ReadsOnly).await; }\n",
             "`check` must take no risk from a caller",
             "error[E0061]",
         ),

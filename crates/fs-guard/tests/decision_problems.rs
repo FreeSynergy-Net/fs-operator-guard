@@ -4,7 +4,7 @@
 mod common;
 
 use common::{AI, World, args, listen, next_call, refused_as};
-use fs_guard::{Arguments, Caller, Gate, Verdict};
+use fs_guard::{Arguments, CallCheck, Caller, Verdict};
 use fs_module_message_contract::refusal::DecisionRefusal as P;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallState};
 #[tokio::test]

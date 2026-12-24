@@ -53,7 +53,7 @@ async fn a_release_holds_for_its_participant_only() {
         Verdict::Allow(Allowance::Class(R::ReadsOnly))
     ));
     let other = fs_guard::Arguments::from_value(&args("/")).unwrap();
-    let verdict = fs_guard::Gate::check(
+    let verdict = fs_guard::CallCheck::check(
         &*w.engine,
         &fs_guard::Caller::new(OTHER_AI),
         "message.open",

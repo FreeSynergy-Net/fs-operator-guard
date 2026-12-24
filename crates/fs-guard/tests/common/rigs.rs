@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use fs_guard::{
-    AiGrant, Arguments, Caller, Ed25519Verifier, Gate, Guard, GuardConfig, GuardEngine,
+    AiGrant, Arguments, CallCheck, Caller, Ed25519Verifier, Guard, GuardConfig, GuardEngine,
     GuardLogEntry, GuardRepository, LocalEnrolment, Method, OwnerOnly, TursoGuardRepository,
     Verdict,
 };

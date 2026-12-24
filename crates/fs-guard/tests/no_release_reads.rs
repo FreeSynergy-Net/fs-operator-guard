@@ -4,7 +4,7 @@
 mod common;
 
 use common::{AI, World};
-use fs_guard::{Arguments, Caller, Gate, Refusal, Verdict};
+use fs_guard::{Arguments, CallCheck, Caller, Refusal, Verdict};
 
 #[tokio::test]
 async fn an_invited_ai_without_a_release_is_refused_a_read_not_asked() {

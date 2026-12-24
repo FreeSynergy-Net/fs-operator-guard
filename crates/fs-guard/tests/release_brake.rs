@@ -4,7 +4,7 @@ mod common;
 
 use common::{AI, OTHER_AI, World, args};
 use fs_guard::{
-    AiGrant, Allowance, Arguments, Caller, Gate, Guard, GuardError, Refusal, Verdict,
+    AiGrant, Allowance, Arguments, CallCheck, Caller, Guard, GuardError, Refusal, Verdict,
     can_be_released,
 };
 use fs_module_message_contract::{ToolCallChoice, ToolCallRisk as R};

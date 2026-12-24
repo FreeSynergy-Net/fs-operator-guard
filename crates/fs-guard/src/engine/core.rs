@@ -94,7 +94,7 @@ pub(super) struct Retries {
     pub(super) last: DateTime<Utc>,
 }
 
-/// The guard. Tool layers get it as `dyn Gate`, a person's device as `dyn Guard`.
+/// The guard. Tool layers get it as `dyn CallCheck`, a person's device as `dyn Guard`.
 pub struct GuardEngine {
     pub(super) me: Weak<Self>,
     pub(crate) config: GuardConfig,

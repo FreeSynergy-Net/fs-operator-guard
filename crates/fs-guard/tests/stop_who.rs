@@ -6,7 +6,7 @@ use std::fmt::Write as _;
 use std::sync::Arc;
 
 use common::{AI, Device, FRIEND, OWNER, World};
-use fs_guard::{Gate, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{CallCheck, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
 use serde_json::json;
 #[tokio::test]
 async fn only_the_owner_may_pull_it_or_open_it_and_not_a_person_with_a_key_of_their_own() {

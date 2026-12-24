@@ -1,8 +1,8 @@
 //! `fs-guard`: the AI guard of FreeSynergy.Messenger (ADR 0054, 0056).
 //!
-//! In the engine, below every frontend, without network and without a model. [`Gate`] is what anyone
+//! In the engine, below every frontend, without network and without a model. [`CallCheck`] is what anyone
 //! who wants to act goes through. [`Guard`] is what a person's device uses. [`GuardEngine`] is both.
-//! Tool layers get a `Gate`, never a `Guard`. See `DESIGN.md`.
+//! Tool layers get a `CallCheck`, never a `Guard`. See `DESIGN.md`.
 //!
 //! Pattern: none, allowed by section 2 (declarations and re-exports only, as coding.md section 3 asks).
 
@@ -40,7 +40,7 @@ mod state;
 mod table;
 mod words;
 
-pub use api::{Gate, Guard};
+pub use api::{CallCheck, Guard};
 pub use arguments::{Arguments, ArgumentsError};
 pub use consent::{Consent, History, Outcome as ConsentOutcome, Say};
 pub use consent_book::ConsentBook;

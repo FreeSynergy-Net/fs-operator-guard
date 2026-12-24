@@ -76,7 +76,7 @@ async fn the_last_look_before_a_class_allow() {
 
 #[tokio::test]
 async fn the_last_look_before_an_approval_is_used() {
-    use fs_guard::{Arguments, Caller, Gate};
+    use fs_guard::{Arguments, CallCheck, Caller};
     let r = Rig::open().await;
     let input = Arguments::from_text(r#"{"path":"/m"}"#).unwrap();
     let caller = Caller::new(common::AI);

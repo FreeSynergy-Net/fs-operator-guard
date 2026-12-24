@@ -1,6 +1,6 @@
-//! [`Gate`] and [`Guard`]: the two faces of the engine.
+//! [`CallCheck`] and [`Guard`]: the two faces of the engine.
 //!
-//! Pattern: Strategy (traits `Gate` and `Guard`): a tool layer holds a `dyn Gate` and has no way to a
+//! Pattern: Strategy (traits `CallCheck` and `Guard`): a tool layer holds a `dyn CallCheck` and has no way to a
 //! `Guard` method. `Guard` is the contract's interface, for a person's device only, and every change
 //! needs a device signature of a person. Neither is reachable from `Messenger` or `Provider`.
 
@@ -15,7 +15,7 @@ use fs_module_message_contract::ToolCallOutcome;
 
 /// Entry for anyone who wants to act. There is no way to hand it a risk.
 #[async_trait]
-pub trait Gate: Send + Sync {
+pub trait CallCheck: Send + Sync {
     /// May this caller use this capability with these arguments?
     async fn check(&self, caller: &Caller, capability: &str, arguments: &Arguments) -> Verdict;
 

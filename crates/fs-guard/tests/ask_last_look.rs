@@ -7,7 +7,7 @@ use std::time::Duration as Wait;
 
 use common::destination::Switch;
 use common::{AI, World, args};
-use fs_guard::{Arguments, Caller, Gate, Guard, Refusal, Verdict};
+use fs_guard::{Arguments, CallCheck, Caller, Guard, Refusal, Verdict};
 
 #[tokio::test]
 async fn a_stop_during_the_lookup_is_not_answered_with_a_question_again() {

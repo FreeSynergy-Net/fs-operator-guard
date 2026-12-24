@@ -3,7 +3,7 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_guard::{Caller, Gate, Refusal, Verdict};
+use fs_guard::{CallCheck, Caller, Refusal, Verdict};
 use fs_module_message_contract::ToolCallState;
 #[tokio::test]
 async fn retries_of_one_question_have_a_limit_and_the_question_stays_for_the_person() {

@@ -8,7 +8,7 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_guard::{Caller, Gate, STATE_ID, Verdict};
+use fs_guard::{CallCheck, Caller, STATE_ID, Verdict};
 use fs_module_message_contract::{MessageReads, ToolCall, ToolCallOutcome, ToolCallState};
 use fs_objects::ObjectId;
 

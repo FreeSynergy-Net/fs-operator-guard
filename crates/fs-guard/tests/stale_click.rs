@@ -3,7 +3,7 @@
 mod common;
 
 use common::{AI, World};
-use fs_guard::{Allowance, Arguments, Caller, Gate, Refusal, Verdict};
+use fs_guard::{Allowance, Arguments, CallCheck, Caller, Refusal, Verdict};
 use fs_module_message_contract::ToolCallState;
 use serde_json::json;
 fn rm_home() -> serde_json::Value {

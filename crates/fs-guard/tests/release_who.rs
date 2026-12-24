@@ -3,7 +3,7 @@
 mod common;
 
 use common::{AI, OTHER_AI, World, args};
-use fs_guard::{AiGrant, Arguments, Caller, Gate, Guard, GuardError, Refusal, Verdict};
+use fs_guard::{AiGrant, Arguments, CallCheck, Caller, Guard, GuardError, Refusal, Verdict};
 use fs_module_message_contract::ToolCallRisk as R;
 use std::fmt::Write as _;
 

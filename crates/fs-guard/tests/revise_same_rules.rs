@@ -7,7 +7,7 @@ mod common;
 use common::program::{Fixed, object};
 use common::{AI, World, args};
 use fs_guard::{
-    Allowance, Arguments, Caller, Gate, Guard, Method, Question, Refusal, Sensitivity, Verdict,
+    Allowance, Arguments, CallCheck, Caller, Guard, Method, Question, Refusal, Sensitivity, Verdict,
 };
 use fs_module_message_contract::{ToolCallChoice, ToolCallRisk as R};
 

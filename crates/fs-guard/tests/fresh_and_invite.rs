@@ -3,7 +3,7 @@
 mod common;
 
 use common::{AI, FRIEND, OTHER_AI, OWNER, World, args};
-use fs_guard::{AiGrant, Gate, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
+use fs_guard::{AiGrant, CallCheck, Guard, GuardError, GuardMode, Method, Refusal, Verdict};
 use fs_module_message_contract::{SenderKind, ToolCallRisk};
 
 #[tokio::test]

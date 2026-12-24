@@ -10,8 +10,8 @@ use std::time::Instant;
 use common::program::{Fixed, Hangs, Panics, object};
 use common::{AI, World};
 use fs_guard::{
-    Allowance, Arguments, Caller, Gate, Guard, NoMarks, Refusal, Sensitivity, SensitivityLookup,
-    Verdict,
+    Allowance, Arguments, CallCheck, Caller, Guard, NoMarks, Refusal, Sensitivity,
+    SensitivityLookup, Verdict,
 };
 use fs_module_message_contract::{ToolCallChoice, ToolCallOutcome, ToolCallRisk as R};
 use serde_json::json;
