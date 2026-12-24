@@ -1,4 +1,4 @@
-# fs-module-guard
+# fs-module-ai-release
 
 The AI guard module of FreeSynergy: the state document, invitations and consent. The guard's decision runs in the door, not in this module.
 

@@ -757,28 +757,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-lib-guard"
-version = "0.0.1"
-dependencies = [
- "async-trait",
- "chrono",
- "ed25519-compact",
- "fs-kernel-interfaces",
- "fs-kernel-types",
- "fs-module-message-contract",
- "fs-objects",
- "getrandom 0.3.4",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror",
- "tokio",
- "unicode-normalization",
- "unicode-security",
-]
-
-[[package]]
 name = "fs-module-message-contract"
 version = "0.2.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -822,6 +800,28 @@ dependencies = [
  "turso",
  "unicode-normalization",
  "uuid",
+]
+
+[[package]]
+name = "fs-operators-ai-release"
+version = "0.0.1"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ed25519-compact",
+ "fs-kernel-interfaces",
+ "fs-kernel-types",
+ "fs-module-message-contract",
+ "fs-objects",
+ "getrandom 0.3.4",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "unicode-normalization",
+ "unicode-security",
 ]
 
 [[package]]
