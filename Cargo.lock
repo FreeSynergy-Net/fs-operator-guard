@@ -666,28 +666,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
-name = "fs-guard"
-version = "0.0.1"
-dependencies = [
- "async-trait",
- "chrono",
- "ed25519-compact",
- "fs-kernel-interfaces",
- "fs-kernel-types",
- "fs-module-message-contract",
- "fs-objects",
- "getrandom 0.3.4",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror",
- "tokio",
- "unicode-normalization",
- "unicode-security",
-]
-
-[[package]]
 name = "fs-kernel-decision"
 version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -776,6 +754,28 @@ dependencies = [
  "unicode-normalization",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "fs-lib-guard"
+version = "0.0.1"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ed25519-compact",
+ "fs-kernel-interfaces",
+ "fs-kernel-types",
+ "fs-module-message-contract",
+ "fs-objects",
+ "getrandom 0.3.4",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "unicode-normalization",
+ "unicode-security",
 ]
 
 [[package]]
