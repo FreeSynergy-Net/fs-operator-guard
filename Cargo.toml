@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-operators-ai-release"]
+members = ["crates/fs-operators-human-guard"]
 
 [workspace.package]
 version = "0.0.1"

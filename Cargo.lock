@@ -803,7 +803,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-operators-ai-release"
+name = "fs-operators-human-guard"
 version = "0.0.1"
 dependencies = [
  "async-trait",

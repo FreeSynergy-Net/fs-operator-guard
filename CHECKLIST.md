@@ -1,4 +1,4 @@
-# Open work – fs-module-ai-release
+# Open work – fs-operators-human-guard
 
 These are the open items for this repo.
 
@@ -6,12 +6,12 @@ These are the open items for this repo.
 - [ ] Adapt the guard to the released contracts (fs-kernel-guard, one risk vocabulary, the decision in the door) and the new pins
 - [x] 22.12. Replace the interim git-rev dependency on the legacy `fs-messages-core`: the guard sits on the registry contract fs-module-message-contract 0.2; tests run on a guard-local in-memory world (tests/common/world.rs, passes the contract kit)
 - [ ] Split the files over 200 lines (warnings of the rules checker, none over 300)
-- [ ] Service crate (fs-module-ai-release-service), catalog and texts
+- [ ] Service crate (fs-operators-human-guard-service), catalog and texts
 - [ ] Opus review of the guard package; full test and mutants before V1
 - [ ] 21.12. Guard module core dependency repoint · Repoint the guard's core dependency (legacy messages revision) to fs-module-message's fs-message crate
 - [ ] 21.12. Guard module Windows rename durability gate · Before the first tag, prove Windows rename durability with standard library tools (folder backup semantics plus sync, or MoveFileExW write-through) in the Windows job
 - [ ] 21.12. SECURITY Guard permit profile and risk class releasable · The releasable method on RiskClass and the guard permit profile must only add; the stricter of legacy table and marks wins; one secret-name rule
-- [ ] 21.12. Build the security module guard: copy the group AI rules (three test files with 556 lines: AI account only in AI groups, a questioning AI never agrees to a request, marks that change later) from the old crate into the conformance rules of the new module · proposed repo: fs-module-ai-release (not in the repo list)
+- [ ] 21.12. Build the security module guard: copy the group AI rules (three test files with 556 lines: AI account only in AI groups, a questioning AI never agrees to a request, marks that change later) from the old crate into the conformance rules of the new module · proposed repo: fs-operators-human-guard (not in the repo list)
 - [ ] 22.12. Rows moved off the guard (advisor M2, table "deleted row -> where it lives"). Home "guard" = a row in this repo now; home "module" = a row for fs-module-message (C13 card, same step as the guard head; until it lands the row is open there, not lost):
   - out_of_reach.rs (3 rows) -> guard: tests/out_of_reach.rs `no_path_of_the_contract_changes_the_guards_state` (every read, hook, decision, stop, report and delivery at the state id and at swapped ids leaves record, log and rights unchanged); module: the ingest/sync/provider paths and "the record in the module's own store" (attach refuses it: attach kit rule c).
   - review_ways_in.rs (6 rows): `a_guard_cannot_come_in_once_a_provider_is_there`, `attaching_to_a_second_messenger_changes_neither` -> guard: tests/world_passes_kit.rs (attach kit rules a, b, c, run on the guard's world); `a_report_cannot_land_beside_a_persons_question`, `only_transports_are_kinds_of_account_and_unknown_kinds_are_invalid`, `an_account_of_type_agent_is_refused_in_every_spelling`, `one_engine_per_store_and_per_repository` -> module (fs-module-message).
