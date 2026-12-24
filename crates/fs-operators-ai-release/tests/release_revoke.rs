@@ -3,8 +3,8 @@
 mod common;
 
 use common::{AI, PROGRAM, World, args};
-use fs_operators_ai_release::{AiGrant, Guard, GuardError, Method, Refusal, Verdict};
 use fs_module_message_contract::ToolCallRisk as R;
+use fs_operators_ai_release::{AiGrant, Guard, GuardError, Method, Refusal, Verdict};
 
 const DENIED: Verdict = Verdict::Refuse(Refusal::NotReleased);
 

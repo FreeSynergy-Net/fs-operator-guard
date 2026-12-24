@@ -5,9 +5,9 @@
 use std::collections::HashSet;
 
 use fs_kernel_interfaces::module::Refusal as DoorRefusal;
-use fs_operators_ai_release::{GuardError, Refusal};
 use fs_module_message_contract::ToolCallRisk;
 use fs_module_message_contract::refusal::DecisionRefusal as P;
+use fs_operators_ai_release::{GuardError, Refusal};
 
 /// Every reason, once. `index` is an exhaustive match without a wildcard, and the test below proves
 /// the list holds each index once, so a variant missing here or in `index` fails to build or to run.

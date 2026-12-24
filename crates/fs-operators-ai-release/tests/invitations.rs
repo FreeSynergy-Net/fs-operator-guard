@@ -3,8 +3,8 @@
 mod common;
 
 use common::{AI, Device, FRIEND, OWNER, World, args};
-use fs_operators_ai_release::{AiGrant, Guard, GuardError, Method, Refusal, Verdict, id_key};
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk};
+use fs_operators_ai_release::{AiGrant, Guard, GuardError, Method, Refusal, Verdict, id_key};
 use std::fmt::Write as _;
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().fold(String::new(), |mut s, b| {

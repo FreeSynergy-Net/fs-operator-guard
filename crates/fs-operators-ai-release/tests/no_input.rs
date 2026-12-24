@@ -3,8 +3,10 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_operators_ai_release::{Allowance, Arguments, CallCheck, Caller, Guard, Verdict, arguments_digest};
 use fs_module_message_contract::ToolCallRisk;
+use fs_operators_ai_release::{
+    Allowance, Arguments, CallCheck, Caller, Guard, Verdict, arguments_digest,
+};
 use serde_json::json;
 #[tokio::test]
 async fn without_arguments_the_digest_is_still_there_risk_unknown_and_allow_once_only() {

@@ -9,11 +9,11 @@ use std::time::Instant;
 
 use common::program::{Fixed, Hangs, Panics, object};
 use common::{AI, World};
+use fs_module_message_contract::{ToolCallChoice, ToolCallOutcome, ToolCallRisk as R};
 use fs_operators_ai_release::{
     Allowance, Arguments, CallCheck, Caller, Guard, NoMarks, Refusal, Sensitivity,
     SensitivityLookup, Verdict,
 };
-use fs_module_message_contract::{ToolCallChoice, ToolCallOutcome, ToolCallRisk as R};
 use serde_json::json;
 
 async fn read(w: &World, input: serde_json::Value) -> Verdict {

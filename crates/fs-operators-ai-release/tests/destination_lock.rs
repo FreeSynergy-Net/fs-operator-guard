@@ -13,7 +13,9 @@ use common::{World, args};
 use fs_operators_ai_release::Verdict;
 
 /// Six questions that have expired, one that has not, and the source answering for now.
-async fn six_expired_and_one_live(sw: &std::sync::Arc<Switch>) -> (World, fs_operators_ai_release::Question) {
+async fn six_expired_and_one_live(
+    sw: &std::sync::Arc<Switch>,
+) -> (World, fs_operators_ai_release::Question) {
     let w = World::working().await;
     assert!(w.engine.set_destinations(sw.clone()));
     for i in 0..6 {

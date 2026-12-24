@@ -8,9 +8,9 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_operators_ai_release::{CallCheck, Caller, STATE_ID, Verdict};
 use fs_module_message_contract::{MessageReads, ToolCall, ToolCallOutcome, ToolCallState};
 use fs_objects::ObjectId;
+use fs_operators_ai_release::{CallCheck, Caller, STATE_ID, Verdict};
 
 fn forged(id: &str) -> ToolCall {
     // A call that says it is settled and done, under the id of the real question.

@@ -9,11 +9,11 @@ use std::time::Duration;
 
 use common::rigs::{Faulty, config_in};
 use common::{Device, OWNER, TestClock, encrypted};
+use fs_objects::TursoStore;
 use fs_operators_ai_release::{
     DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, Method, OwnerOnly,
     StopPermission,
 };
-use fs_objects::TursoStore;
 
 /// Ed25519, but it waits first for as long as the flag is set.
 struct Blocks(AtomicBool);

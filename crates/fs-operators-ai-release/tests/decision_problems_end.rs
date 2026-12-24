@@ -5,9 +5,9 @@ mod common;
 use std::fmt::Write as _;
 
 use common::{AI, Device, FRIEND, World, args, listen, next_call, refused_as, silence};
-use fs_operators_ai_release::{Guard, Method};
 use fs_module_message_contract::refusal::DecisionRefusal as P;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallState};
+use fs_operators_ai_release::{Guard, Method};
 #[tokio::test]
 async fn after_the_stop_a_click_answers_settled_with_cancelled() {
     let w = World::working().await;

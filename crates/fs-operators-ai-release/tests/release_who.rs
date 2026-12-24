@@ -3,8 +3,10 @@
 mod common;
 
 use common::{AI, OTHER_AI, World, args};
-use fs_operators_ai_release::{AiGrant, Arguments, CallCheck, Caller, Guard, GuardError, Refusal, Verdict};
 use fs_module_message_contract::ToolCallRisk as R;
+use fs_operators_ai_release::{
+    AiGrant, Arguments, CallCheck, Caller, Guard, GuardError, Refusal, Verdict,
+};
 use std::fmt::Write as _;
 
 #[tokio::test]

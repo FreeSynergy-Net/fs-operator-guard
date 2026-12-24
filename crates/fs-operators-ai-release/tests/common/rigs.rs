@@ -5,12 +5,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use async_trait::async_trait;
+use fs_module_message_contract::ToolCallRisk;
 use fs_operators_ai_release::{
     AiGrant, Arguments, CallCheck, Caller, Ed25519Verifier, Guard, GuardConfig, GuardEngine,
     GuardLogEntry, GuardRepository, LocalEnrolment, Method, OwnerOnly, TursoGuardRepository,
     Verdict,
 };
-use fs_module_message_contract::ToolCallRisk;
 
 use super::world::MessageWorld;
 use fs_objects::TursoStore;

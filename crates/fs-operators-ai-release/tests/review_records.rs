@@ -8,10 +8,10 @@ use std::sync::atomic::Ordering;
 use async_trait::async_trait;
 use common::rigs::Rig;
 use common::{AI, Cannot, Turns, World, args};
+use fs_module_message_contract::{SenderKind, ToolCallOutcome, ToolCallRisk};
 use fs_operators_ai_release::{
     Allowance, Arguments, CallCheck, Caller, CapabilityRule, Guard, Verdict, capability_rule,
 };
-use fs_module_message_contract::{SenderKind, ToolCallOutcome, ToolCallRisk};
 #[tokio::test]
 async fn the_log_shows_the_use_of_an_approval_and_a_release_and_the_end_of_a_call() {
     let w = World::working().await;

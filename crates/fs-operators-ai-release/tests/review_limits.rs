@@ -3,7 +3,9 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_operators_ai_release::{Allowance, Arguments, ArgumentsError, CallCheck, Caller, Refusal, Verdict};
+use fs_operators_ai_release::{
+    Allowance, Arguments, ArgumentsError, CallCheck, Caller, Refusal, Verdict,
+};
 use serde_json::json;
 #[tokio::test]
 async fn an_allow_once_cannot_be_spent_in_another_conversation() {

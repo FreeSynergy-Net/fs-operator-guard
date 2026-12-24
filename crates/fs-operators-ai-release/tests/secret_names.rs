@@ -5,10 +5,10 @@
 mod common;
 
 use common::{AI, World, args};
+use fs_module_message_contract::ToolCallRisk as R;
 use fs_operators_ai_release::{
     CapabilityRule, Refusal, Verdict, capability_rule, is_secret_name, provisional_table,
 };
-use fs_module_message_contract::ToolCallRisk as R;
 
 const SECRET: &[&str] = &[
     "account.secret",
@@ -89,7 +89,12 @@ async fn a_secret_name_is_refused_with_everything_released_and_before_the_invita
     }
     let stranger = fs_operators_ai_release::Caller::new("https://local.invalid/ai/stranger");
     let arguments = fs_operators_ai_release::Arguments::from_value(&args("/")).unwrap();
-    let verdict =
-        fs_operators_ai_release::CallCheck::check(&*w.engine, &stranger, "account.token", &arguments).await;
+    let verdict = fs_operators_ai_release::CallCheck::check(
+        &*w.engine,
+        &stranger,
+        "account.token",
+        &arguments,
+    )
+    .await;
     assert_eq!(verdict, Verdict::Refuse(Refusal::NeverForAi));
 }

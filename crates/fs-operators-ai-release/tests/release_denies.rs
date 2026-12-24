@@ -4,8 +4,8 @@
 mod common;
 
 use common::{AI, OTHER_AI, World, args};
-use fs_operators_ai_release::{Allowance, Refusal, Verdict};
 use fs_module_message_contract::ToolCallRisk as R;
+use fs_operators_ai_release::{Allowance, Refusal, Verdict};
 
 const DENIED: Verdict = Verdict::Refuse(Refusal::NotReleased);
 

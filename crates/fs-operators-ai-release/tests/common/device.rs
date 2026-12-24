@@ -6,9 +6,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use chrono::{DateTime, Duration, Utc};
 use ed25519_compact::{KeyPair, Seed};
 use fs_kernel_types::Clock;
-use fs_operators_ai_release::{GuardProof, Method, decide_arguments, signed_bytes};
 use fs_module_message_contract::{ToolCall, ToolCallDecision};
 use fs_objects::ObjectId;
+use fs_operators_ai_release::{GuardProof, Method, decide_arguments, signed_bytes};
 
 /// A clock a test can move.
 #[derive(Default)]

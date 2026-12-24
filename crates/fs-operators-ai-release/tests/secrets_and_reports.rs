@@ -4,8 +4,10 @@
 mod common;
 
 use common::{AI, World, args};
-use fs_operators_ai_release::{CapabilityRule, Refusal, Verdict, capability_rule, provisional_table};
 use fs_module_message_contract::ToolCallRisk as R;
+use fs_operators_ai_release::{
+    CapabilityRule, Refusal, Verdict, capability_rule, provisional_table,
+};
 
 #[test]
 fn everything_that_sends_something_out_is_acting_for_the_person() {

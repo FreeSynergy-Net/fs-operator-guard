@@ -3,8 +3,8 @@
 mod common;
 
 use common::{AI, OWNER, World, args};
-use fs_operators_ai_release::{Guard, GuardMode, Refusal, Verdict};
 use fs_module_message_contract::ToolCallRisk;
+use fs_operators_ai_release::{Guard, GuardMode, Refusal, Verdict};
 use serde_json::{Value, json};
 
 type Breaks = Box<dyn Fn(&mut Value)>;
@@ -112,7 +112,10 @@ async fn a_program_started_with_another_owner_reads_the_state_as_damage() {
     let path = dir.path().to_path_buf();
     let guard_repo = Arc::new(fs_operators_ai_release::TursoGuardRepository::open(store).unwrap());
     let (engine, _enrolment) = fs_operators_ai_release::GuardEngine::open_with(
-        fs_operators_ai_release::GuardConfig::new("https://elsewhere.invalid/me", path.join("other.stopped")),
+        fs_operators_ai_release::GuardConfig::new(
+            "https://elsewhere.invalid/me",
+            path.join("other.stopped"),
+        ),
         guard_repo,
         Arc::new(fs_operators_ai_release::Ed25519Verifier),
         Arc::new(fs_operators_ai_release::OwnerOnly),

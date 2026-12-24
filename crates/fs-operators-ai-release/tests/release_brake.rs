@@ -3,11 +3,11 @@
 mod common;
 
 use common::{AI, OTHER_AI, World, args};
+use fs_module_message_contract::{ToolCallChoice, ToolCallRisk as R};
 use fs_operators_ai_release::{
     AiGrant, Allowance, Arguments, CallCheck, Caller, Guard, GuardError, Refusal, Verdict,
     can_be_released,
 };
-use fs_module_message_contract::{ToolCallChoice, ToolCallRisk as R};
 use serde_json::json;
 
 #[tokio::test]

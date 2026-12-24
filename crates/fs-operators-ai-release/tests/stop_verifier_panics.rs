@@ -8,10 +8,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use common::rigs::{Faulty, config_in};
 use common::{Device, OWNER, TestClock, encrypted};
+use fs_objects::TursoStore;
 use fs_operators_ai_release::{
     DeviceVerifier, Ed25519Verifier, Guard, GuardEngine, GuardMode, Method, OwnerOnly,
 };
-use fs_objects::TursoStore;
 
 /// Ed25519, until it is told to panic.
 struct Breaks(AtomicBool);

@@ -6,8 +6,8 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 use common::rigs::Rig;
-use fs_operators_ai_release::{Guard, Method, Refusal, Verdict};
 use fs_module_message_contract::SenderKind;
+use fs_operators_ai_release::{Guard, Method, Refusal, Verdict};
 #[tokio::test]
 async fn a_stalled_guard_store_does_not_stall_messenger_writes() {
     let r = Rig::open().await;

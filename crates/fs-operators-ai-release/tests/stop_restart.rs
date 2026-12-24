@@ -8,10 +8,10 @@ use std::sync::atomic::Ordering;
 
 use common::rigs::{Faulty, Rig, config_in, engine_over, eventually};
 use common::{AI, World};
+use fs_objects::TursoStore;
 use fs_operators_ai_release::{
     CallCheck, Guard, GuardError, GuardMode, GuardRepository, Method, Refusal, Verdict,
 };
-use fs_objects::TursoStore;
 
 /// As after a restart: only the store's files and the marker stay.
 async fn restart_on(r: Rig) -> (Arc<fs_operators_ai_release::GuardEngine>, Arc<Faulty>, Rig2) {

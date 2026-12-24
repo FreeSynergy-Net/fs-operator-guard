@@ -3,9 +3,9 @@
 mod common;
 
 use common::{AI, OWNER, World, args};
-use fs_operators_ai_release::{AiGrant, Guard, GuardMode, Method, Refusal, Verdict};
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk};
 use fs_objects::{ActivityFilter, ActivityKind, Store};
+use fs_operators_ai_release::{AiGrant, Guard, GuardMode, Method, Refusal, Verdict};
 use std::fmt::Write as _;
 
 const ENGINE: &str = "urn:freesynergy:messenger:guard";

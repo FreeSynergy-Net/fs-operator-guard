@@ -5,9 +5,9 @@
 mod common;
 
 use common::{AI, OTHER_AI, World};
-use fs_operators_ai_release::Guard;
 use fs_module_message_contract::{ToolCall, ToolCallKind, ToolCallOutcome, ToolCallState};
 use fs_objects::ObjectId;
+use fs_operators_ai_release::Guard;
 
 fn working() -> ToolCall {
     ToolCall {

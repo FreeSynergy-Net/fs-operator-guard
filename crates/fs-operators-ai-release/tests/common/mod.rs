@@ -20,15 +20,15 @@ use std::sync::{Arc, Mutex};
 use chrono::{DateTime, Duration, Utc};
 use ed25519_compact::{KeyPair, Seed};
 use fs_kernel_types::Clock;
+use fs_module_message_contract::refusal::DecisionRefusal;
+use fs_module_message_contract::{ToolCall, ToolCallDecision, ToolCallRisk};
+use fs_objects::traits::UnloggedObjects;
+use fs_objects::{Cipher, EncryptionKey, ObjectId, OpenOptions, StaticKeyProvider, TursoStore};
 use fs_operators_ai_release::{
     AiGrant, Arguments, CallCheck, Caller, DeviceVerifier, Ed25519Verifier, Guard, GuardConfig,
     GuardEngine, GuardProof, LocalEnrolment, Method, OwnerOnly, Question, STATE_ID,
     TursoGuardRepository, Verdict, decide_arguments, signed_bytes,
 };
-use fs_module_message_contract::refusal::DecisionRefusal;
-use fs_module_message_contract::{ToolCall, ToolCallDecision, ToolCallRisk};
-use fs_objects::traits::UnloggedObjects;
-use fs_objects::{Cipher, EncryptionKey, ObjectId, OpenOptions, StaticKeyProvider, TursoStore};
 use serde_json::{Value, json};
 use tempfile::TempDir;
 pub const OWNER: &str = "https://local.invalid/users/owner";

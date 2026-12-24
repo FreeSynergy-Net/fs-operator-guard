@@ -4,9 +4,9 @@
 mod common;
 
 use common::{AI, World, args, listen, next_call, refused_as};
-use fs_operators_ai_release::{Arguments, CallCheck, Caller, Verdict};
 use fs_module_message_contract::refusal::DecisionRefusal as P;
 use fs_module_message_contract::{ToolCallOutcome, ToolCallState};
+use fs_operators_ai_release::{Arguments, CallCheck, Caller, Verdict};
 #[tokio::test]
 async fn a_stale_digest_or_revision_answers_stale_and_the_fresh_question_follows() {
     let w = World::working().await;

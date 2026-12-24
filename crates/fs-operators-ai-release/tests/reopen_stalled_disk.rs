@@ -34,7 +34,9 @@ async fn stall_then_reopen_with_a_stop_in_between() {
     assert!(
         matches!(
             ended.unwrap(),
-            Err(fs_operators_ai_release::GuardError::Refused(Refusal::Stopped))
+            Err(fs_operators_ai_release::GuardError::Refused(
+                Refusal::Stopped
+            ))
         ),
         "the stop that came in wins"
     );

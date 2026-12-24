@@ -3,8 +3,8 @@
 mod common;
 
 use common::{Device, FRIEND, OWNER, World, args};
-use fs_operators_ai_release::{Allowance, Guard, Method, Question, Verdict};
 use fs_module_message_contract::{ToolCallDecision, ToolCallOutcome, ToolCallRisk, ToolCallState};
+use fs_operators_ai_release::{Allowance, Guard, Method, Question, Verdict};
 use serde_json::json;
 use std::fmt::Write as _;
 #[allow(clippy::result_large_err)] // the door's own refusal type

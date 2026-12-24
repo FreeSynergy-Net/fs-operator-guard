@@ -3,8 +3,8 @@
 mod common;
 
 use common::{OWNER, World, args};
-use fs_operators_ai_release::{Allowance, Method, Question, Verdict};
 use fs_module_message_contract::{ToolCallChoice, ToolCallDecision, ToolCallOutcome};
+use fs_operators_ai_release::{Allowance, Method, Question, Verdict};
 use serde_json::json;
 #[allow(clippy::result_large_err)] // the door's own refusal type
 async fn send(
@@ -116,7 +116,8 @@ async fn another_signature_for_the_same_bytes_is_the_same_proof() {
         &revision,
     );
     let bytes =
-        fs_operators_ai_release::signed_bytes(&w.identity, Method::Decide, OWNER, &arguments, &[]).unwrap();
+        fs_operators_ai_release::signed_bytes(&w.identity, Method::Decide, OWNER, &arguments, &[])
+            .unwrap();
     let other = w
         .owner
         .pair

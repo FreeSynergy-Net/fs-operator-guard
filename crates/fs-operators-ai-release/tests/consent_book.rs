@@ -7,8 +7,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicI64, Ordering};
 
 use fs_kernel_types::Clock;
-use fs_operators_ai_release::{ConsentBook, ConsentOutcome as Outcome, History, Say};
 use fs_objects::{ObjectId, Store, TursoStore};
+use fs_operators_ai_release::{ConsentBook, ConsentOutcome as Outcome, History, Say};
 
 const AI: &str = "https://example.org/people/claude";
 

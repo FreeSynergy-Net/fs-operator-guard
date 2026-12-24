@@ -3,8 +3,8 @@
 mod common;
 
 use common::{AI, OWNER, World, args};
-use fs_operators_ai_release::{AiGrant, CallCheck, Guard, GuardError, GuardMode, Refusal, Verdict};
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk, ToolCallState};
+use fs_operators_ai_release::{AiGrant, CallCheck, Guard, GuardError, GuardMode, Refusal, Verdict};
 use serde_json::json;
 #[tokio::test]
 async fn stop_refuses_every_ai_takes_all_releases_and_settles_all_calls() {

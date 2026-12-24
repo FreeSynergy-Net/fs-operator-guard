@@ -2,8 +2,10 @@
 
 mod common;
 
-use fs_operators_ai_release::{CapabilityRule, action_capability, capability_rule, provisional_table};
 use fs_module_message_contract::{MessageAction, ToolCallDecision, ToolCallRisk as R};
+use fs_operators_ai_release::{
+    CapabilityRule, action_capability, capability_rule, provisional_table,
+};
 
 #[test]
 fn what_is_not_in_the_table_is_unknown() {

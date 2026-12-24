@@ -9,10 +9,10 @@ use std::time::Instant;
 
 use common::destination::{Hangs, Panics, Says, known};
 use common::{AI, World, args};
+use fs_module_message_contract::ToolCallRisk as R;
 use fs_operators_ai_release::{
     Arguments, CallCheck, Caller, Destination, DestinationLookup, NoDestinations, Question, Verdict,
 };
-use fs_module_message_contract::ToolCallRisk as R;
 
 const UNKNOWN: &str = "unbekannt";
 

@@ -3,8 +3,8 @@
 mod common;
 
 use common::{AI, Device, FRIEND, OWNER, World, args};
-use fs_operators_ai_release::{Guard, GuardError, GuardMode, Method, Refusal, Verdict};
 use fs_module_message_contract::{ToolCallOutcome, ToolCallRisk, ToolCallState};
+use fs_operators_ai_release::{Guard, GuardError, GuardMode, Method, Refusal, Verdict};
 use std::fmt::Write as _;
 
 #[tokio::test]
