@@ -1,0 +1,26 @@
+# Plan: the guard moves onto the core door (fs-core-door-guard)
+
+Status: PLAN ONLY, no code until Advisor1 and Advisor2 have read it (order of Strategy, 27.12.2026). AI-written (Claude Sonnet 5.5, C4).
+Facts read: `fs-core-door-guard` on the door chain head `c1/door-time030` (ac68cc7f): `Guard` (positive bases, AND/OR/k-of-n, no NOT), `GuardRegistry`, `Evaluator` -> `Passed`, `Chain` (the door's own step, then `ModuleOperators` that only tighten, see only `RequestFacts` = target + `ActingKind`, answer `Yes` or anything else = refused). This repo today (heads `unreviewed/c4-guard-read` 54132eb, `unreviewed/c4-actors-rename` d8c05c0): crate `fs-guard` = engine (`Gate::check` Allow/Ask/Refuse, risk table, secret-name rule, marks, destinations), state document (releases, invitations, consent book, questions, stop) and a Turso repository; plus `fs-module-guard-read` (read side of the module contract). It depends on `fs-kernel-types`, `fs-objects`, `fs-kernel-interfaces` only; nothing of `fs-core-*`.
+
+## The cut (what goes where)
+1. DECISION shape (pure): the risk table per capability, `can_be_released`, the secret-name rule, "nothing without a release", "a read of a marked object asks every time" become guards and a module operator of the door. The door already owns: allow-lists only, three values, refuse wins, one equal refusal to the caller. The guard module stops being a second decider.
+2. STATE (the person's records): releases, invitations, the consent book, open questions, the stop latch and the activity log STAY in this module (fs-module-guard) as its state document. The door reads them only through the module operator's read-only facts.
+3. HUMAN steps (invite, release, revoke, decide a question, stop, reopen) stay module verbs behind the door's human-only seat rule; the signed device proof stays (it is the person's proof, not a door matter).
+
+## Steps (each its own head, rows asked per step)
+1. READ: map every public item of `fs-guard` (api, engine, risk, secret_name, sensitivity, table, state, repo) to one of: door guard / module operator / module state / deleted. Output: a table in this file. No code.
+2. ASK the door owner (C1) three things in one message (see Questions): the `Ask` verdict, the facts a release lookup needs, the operator's access to a module's own state.
+3. NEW pure crate `fs-module-guard-rules` (in this repo): the risk table, secret-name and release rules as DATA + pure functions with the door's `Truth` as answer; no repository, no clock, no Turso. Rows with mutants (a rule removed -> a row goes red).
+4. MODULE OPERATOR `GuardOperator` (implements the door's module-operator trait for the words and kinds this module owns): reads the state document through a read-only port, answers `Yes` or refuses; define-once: the table the operator enforces is the table `declared()` of `fs-module-guard-read` prints.
+5. STATE crate keeps `fs-guard`'s state/consent/stop/log/repository, renamed `fs-operators-guard-actors` as already prepared on `c4-actors-rename` (no logic change there); `Gate`/`CallCheck` and `GuardEngine::check*` are DELETED when the door calls the operator (no wrapper, no old path kept).
+6. CONSUMERS in the SAME wave (no shim): every caller of `Gate::check`/`check_object` (message module, tool layers) is moved to the door call; list made in step 1 from a grep of the workspace and the registry index; each consumer's change goes through its own controller.
+7. TESTS: the existing decision rows (decisions, refusal_reasons, no_release_reads, secret_names, stop races) move with their rule; the door's chain row "operator can only tighten" is shown with a guard operator that tries to loosen (must stay refused).
+8. Gates per head: fmt, pedantic clippy, rules script, win-check, tests of the touched crate; pins last (pin round).
+
+## Questions (for Advisor1 and Advisor2)
+1. `Ask`: the guard today answers Allow, Ask or Refuse; the door's operator answers only Yes or refuse. Does an `Ask` become a refusal with a coded reason that the module turns into a question for the person (my lean), or does the door get a fourth answer? (A fourth answer widens the door: I lean no.)
+2. `RequestFacts` has only target and `ActingKind`; a release is per participant, class AND program, and a mark lookup needs the object. Do these facts get widened (door change, C1), or does the operator read program/object from the target (my lean, if `Target` carries them)?
+3. May the operator read this module's own state through a port, or must the state be pushed to the door as a bound guard at one revision (the registry model)? Pushing makes a release take effect only at the next revision: is that acceptable for the brake and the stop (they must act at once)?
+4. The stop and the brake must never wait on the door's time bound (1 ms to 2 s): do they stay a module-side latch that the operator reads, so a slow state read refuses (fail shut)?
+5. Order: this plan waits for the door chain to land (C1) and the registry 0.3.0; may steps 1 to 3 start before that as local work only?
