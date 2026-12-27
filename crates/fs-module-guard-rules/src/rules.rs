@@ -185,23 +185,15 @@ impl Rules {
     }
 
     /// The rule for a capability id: a secret name and a guard name first (no entry can make them plain), then the exact table entry,
-    /// and what is in no entry is `unknown`.
+    /// and what is in no entry is `unknown`. Refuse wins twice: here the names are read BEFORE the table, and `parse` refuses a table line
+    /// that loosens such a name (`RulesError::Loosened`), so a data line can never make them plain.
     #[must_use]
     pub fn rule_for(&self, capability: &str) -> CapabilityRule {
-        if self.is_secret(capability) {
+        if self.is_secret(capability) || held(&self.never_names, &self.never_prefixes, capability) {
             return CapabilityRule::NeverForAi;
         }
         if let Some((_, rule)) = self.table.iter().find(|(id, _)| id == capability) {
             return *rule;
-        }
-        let plain = capability.trim().to_ascii_lowercase();
-        if self.never_names.contains(&plain)
-            || self
-                .never_prefixes
-                .iter()
-                .any(|p| plain.starts_with(p.as_str()))
-        {
-            return CapabilityRule::NeverForAi;
         }
         CapabilityRule::Risk(RiskClass::Unknown)
     }
