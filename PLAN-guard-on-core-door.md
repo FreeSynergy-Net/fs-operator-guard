@@ -24,3 +24,20 @@ Facts read: `fs-core-door-guard` on the door chain head `c1/door-time030` (ac68c
 3. May the operator read this module's own state through a port, or must the state be pushed to the door as a bound guard at one revision (the registry model)? Pushing makes a release take effect only at the next revision: is that acceptable for the brake and the stop (they must act at once)?
 4. The stop and the brake must never wait on the door's time bound (1 ms to 2 s): do they stay a module-side latch that the operator reads, so a slow state read refuses (fail shut)?
 5. Order: this plan waits for the door chain to land (C1) and the registry 0.3.0; may steps 1 to 3 start before that as local work only?
+
+## Step 1: mapping of `fs-guard` (from the file list of `c4-guard-read`; file-level, to be refined by reading each file at step 3/4)
+Joint answer of A1+A2 (27.12.): DESIGN YES. M1 Ask = refusal with a code, the question for the person is made from the audit event. M2 a release per participant, class and program is a DOOR GUARD over ActorFacts (a module operator judges only its own module's words and kinds). M3 a revoke raises revision and epoch BEFORE it answers ok; a failed raise leaves the release refused. M4 the stop is a door-level guard at the front of the chain (door change, asked of C1). K2 the step-3 rules are a DATA file with the typed TOML reader (format key first, deny_unknown_fields) plus pure functions. K3 three rows: an operator that tries to loosen stays refused; a revoke is refused on the very next call after its ok; a stop raised while a call is in the chain refuses that call. K1 new crate names need S and the user before any release.
+
+| Part of `fs-guard` | Goes to |
+|---|---|
+| `risk.rs`, `table.rs` (risk table, capability rule), `secret_name.rs`, `sensitivity.rs`/`no_marks.rs` (marks), `engine/sensitive.rs`, `engine/decide.rs` rule parts, `program.rs` | RULES: data file + pure functions (new pure crate, step 3), used by door guards; no repository |
+| `api.rs` (`Gate`, `Guard`), `engine/gate.rs`, `engine/core.rs` check paths | DELETED when the door calls the guards (no wrapper); `Guard` (the person's device side) becomes module verbs |
+| `state/releases.rs`, `state/standing.rs` (release lookup) | pushed to the door as bound guards at a revision (M2, M3); the record itself stays module state |
+| `state/*` (doc, admin, calls, decide, proof, stage), `consent.rs`, `consent_book.rs`, `engine/questions.rs`, `engine/admin.rs`, `engine/marker.rs`, `log.rs` | STAY: module state (invitations, releases, consent, questions, activity log); the question is made from the audit event (M1) |
+| `engine/stop*.rs`, `permission.rs` (`StopPermission`) | the latch effect moves to a door-level stop guard (M4, C1); the person's stop verb, its proof and the record stay module |
+| `device.rs`, `enrol.rs`, `signed.rs`, `arguments.rs`, `digest.rs`, `identity.rs` (signed device proof) | STAY (the person's proof, not a door matter); check against the door's signing port (`fs-core-door-signing`) before step 5 |
+| `destination.rs`, `no_destinations.rs`, `engine/destination.rs`, `engine/lookup_once.rs` | STAY (where the question text goes), unless step 4 shows the door's audit event carries it |
+| `repo/*` (Turso repository, `STATE_ID`) | STAY (module state storage) |
+| `error.rs`, `model.rs`, `words.rs` | split by owner of each item at step 4; coded refusals follow the door's `GuardProblem` codes |
+| `fs-module-guard-read` (read side of the module contract) | STAYS; `declared()` and the door rules read the same table (define once) |
+Consumers (step 6): to list by grep of the workspace and the registry index at that step (callers of `Gate::check`, `check_object`, `admit_message`); NOT done yet.
