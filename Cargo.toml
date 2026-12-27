@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-operators-guard-actors", "crates/fs-module-guard-rules"]
+members = ["crates/fs-operators-guard-actors", "crates/fs-module-guard-rules", "crates/fs-module-guard-registry"]
 
 [workspace.package]
 version = "0.0.1"

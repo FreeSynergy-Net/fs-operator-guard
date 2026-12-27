@@ -1,0 +1,17 @@
+[package]
+name = "fs-module-guard-registry"
+description = "FreeSynergy module guard: the guard registry the door reads (one bound guard per capability, rebuilt per revision from a release snapshot) and the stop source the door reads at the front of its chain; no store inside"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# WORKING ASSUMPTION build: the door crates are not in the registry index yet; a local patch file (never committed) points them at the door chain
+# head. Pins come last (pin round).
+[dependencies]
+fs-core-door-guard = { version = "0.1.0", registry = "freesynergy" }
+fs-core-contract = { version = "0.1.0", registry = "freesynergy" }
+fs-core-value = { version = "0.3.0", registry = "freesynergy" }
