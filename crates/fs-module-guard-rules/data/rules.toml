@@ -1,0 +1,215 @@
+format = "fs-guard-rules/1"
+
+# Words that make a name secret: a part of a normalised name that CONTAINS one of them is secret (in doubt, shut).
+secret_words = ["secret","token","key","password","passphrase","passwd","pwd","pin","seed","mnemonic","private","proof","credential"]
+
+# Risk classes a person may ever release; every other class asks every time and has no release.
+releasable = ["readsOnly","changes"]
+
+# A name equal to one of these, or starting with one of these prefixes, is for a person only, whatever the table says.
+never_for_ai_names = ["toolcall.decide","messenger.guard"]
+never_for_ai_prefixes = ["guard."]
+
+[[capability]]
+id = "account.list"
+rule = "readsOnly"
+
+[[capability]]
+id = "account.add"
+rule = "actsForPerson"
+
+[[capability]]
+id = "account.remove"
+rule = "destroys"
+
+[[capability]]
+id = "account.secret"
+rule = "neverForAi"
+
+[[capability]]
+id = "conversation.list"
+rule = "readsOnly"
+
+[[capability]]
+id = "conversation.open"
+rule = "readsOnly"
+
+[[capability]]
+id = "conversation.nextUnread"
+rule = "readsOnly"
+
+[[capability]]
+id = "conversation.usage"
+rule = "readsOnly"
+
+[[capability]]
+id = "conversation.export"
+rule = "actsForPerson"
+
+[[capability]]
+id = "conversation.whyPlain"
+rule = "readsOnly"
+
+[[capability]]
+id = "receipt.choice"
+rule = "neverForAi"
+
+[[capability]]
+id = "message.hold"
+rule = "actsForPerson"
+
+[[capability]]
+id = "conversation.markRead"
+rule = "actsForPerson"
+
+[[capability]]
+id = "conversation.sticky"
+rule = "changes"
+
+[[capability]]
+id = "conversation.move"
+rule = "actsForPerson"
+
+[[capability]]
+id = "turn.stop"
+rule = "changes"
+
+[[capability]]
+id = "message.open"
+rule = "readsOnly"
+
+[[capability]]
+id = "message.search"
+rule = "readsOnly"
+
+[[capability]]
+id = "message.encryption"
+rule = "readsOnly"
+
+[[capability]]
+id = "toolcall.show"
+rule = "readsOnly"
+
+[[capability]]
+id = "event.subscribe"
+rule = "readsOnly"
+
+[[capability]]
+id = "text.stream"
+rule = "readsOnly"
+
+[[capability]]
+id = "attachment.save"
+rule = "readsOnly"
+
+[[capability]]
+id = "draft.list"
+rule = "readsOnly"
+
+[[capability]]
+id = "rule.read"
+rule = "readsOnly"
+
+[[capability]]
+id = "message.compose"
+rule = "changes"
+
+[[capability]]
+id = "draft.save"
+rule = "changes"
+
+[[capability]]
+id = "draft.change"
+rule = "destroys"
+
+[[capability]]
+id = "attachment.add"
+rule = "changes"
+
+[[capability]]
+id = "draft.discard"
+rule = "destroys"
+
+[[capability]]
+id = "rule.write"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.send"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.reply"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.schedule"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.act"
+rule = "unknown"
+
+[[capability]]
+id = "message.none"
+rule = "unknown"
+
+[[capability]]
+id = "message.delete"
+rule = "destroys"
+
+[[capability]]
+id = "message.flag"
+rule = "changes"
+
+[[capability]]
+id = "message.unread"
+rule = "changes"
+
+[[capability]]
+id = "message.react"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.forward"
+rule = "actsForPerson"
+
+[[capability]]
+id = "message.edit"
+rule = "actsForPerson"
+
+[[capability]]
+id = "toolcall.decide"
+rule = "neverForAi"
+
+[[capability]]
+id = "messenger.guard"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.state"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.invite"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.release"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.revoke"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.stop"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.reopen"
+rule = "neverForAi"
+
+[[capability]]
+id = "guard.uninvite"
+rule = "neverForAi"
