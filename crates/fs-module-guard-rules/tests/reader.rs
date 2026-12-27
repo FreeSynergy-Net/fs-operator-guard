@@ -127,3 +127,48 @@ fn look_alike_secret_spellings_are_refused() {
         assert!(!rules.is_secret(name), "{name}");
     }
 }
+
+#[test]
+fn a_table_line_cannot_loosen_a_guard_name() {
+    let text = with(
+        "",
+        "[[capability]]\nid = \"guard.stop\"\nrule = \"readsOnly\"\n",
+    );
+    assert_eq!(
+        Rules::parse(&text).unwrap_err(),
+        RulesError::Loosened("guard.stop".into())
+    );
+    // The same line with the person-only rule is fine.
+    let ok = with(
+        "",
+        "[[capability]]\nid = \"guard.stop\"\nrule = \"neverForAi\"\n",
+    );
+    assert_eq!(
+        Rules::parse(&ok).unwrap().rule_for("guard.stop"),
+        CapabilityRule::NeverForAi
+    );
+}
+
+#[test]
+fn the_never_names_are_read_before_the_table_at_the_call() {
+    let rules = Rules::parse(&with("", "")).unwrap();
+    assert_eq!(
+        rules.rule_for(" GUARD.anything"),
+        CapabilityRule::NeverForAi
+    );
+}
+
+#[test]
+fn a_class_that_can_never_be_released_is_refused_in_releasable() {
+    for class in ["unknown", "destroys", "actsForPerson"] {
+        let text = with("", "").replace(
+            "releasable = [\"readsOnly\"]",
+            &format!("releasable = [\"readsOnly\", \"{class}\"]"),
+        );
+        assert_eq!(
+            Rules::parse(&text).unwrap_err(),
+            RulesError::Floor,
+            "{class}"
+        );
+    }
+}

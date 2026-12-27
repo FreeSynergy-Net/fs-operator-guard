@@ -80,6 +80,12 @@ struct File {
     capability: Vec<Entry>,
 }
 
+/// Whether a name is held by the never-for-AI names or prefixes (trimmed, lower case).
+fn held(names: &[String], prefixes: &[String], name: &str) -> bool {
+    let plain = name.trim().to_ascii_lowercase();
+    names.contains(&plain) || prefixes.iter().any(|p| plain.starts_with(p.as_str()))
+}
+
 /// The rules of the guard, read once from data.
 #[derive(Debug, Clone)]
 pub struct Rules {
@@ -118,6 +124,14 @@ impl Rules {
         {
             return Err(RulesError::Empty);
         }
+        // The floor in code: a class that loses, acts for the person or is unknown can never be released, whatever a data line says.
+        if file
+            .releasable
+            .iter()
+            .any(|c| !matches!(c, RiskClass::ReadsOnly | RiskClass::Changes))
+        {
+            return Err(RulesError::Floor);
+        }
         let mut seen = BTreeSet::new();
         let mut table = Vec::with_capacity(file.capability.len());
         for entry in file.capability {
@@ -127,7 +141,18 @@ impl Rules {
             if !seen.insert(entry.id.clone()) {
                 return Err(RulesError::Duplicate(entry.id));
             }
-            table.push((entry.id, entry.rule.rule()));
+            let rule = entry.rule.rule();
+            // Refuse wins: a table line may not give another rule to a name the never-for-AI names or prefixes hold.
+            if rule != CapabilityRule::NeverForAi
+                && held(
+                    &file.never_for_ai_names,
+                    &file.never_for_ai_prefixes,
+                    &entry.id,
+                )
+            {
+                return Err(RulesError::Loosened(entry.id));
+            }
+            table.push((entry.id, rule));
         }
         Ok(Self {
             secret_words: file.secret_words,

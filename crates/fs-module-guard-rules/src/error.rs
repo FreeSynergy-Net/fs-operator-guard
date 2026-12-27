@@ -13,6 +13,10 @@ pub enum RulesError {
     Duplicate(String),
     /// A capability id or a secret word is empty.
     Empty,
+    /// `releasable` holds a class that can never be released (unknown, destroys, acts for the person).
+    Floor,
+    /// A table line gives a rule other than never-for-AI to a name the never-for-AI names or prefixes hold.
+    Loosened(String),
 }
 
 impl std::fmt::Display for RulesError {
@@ -25,6 +29,11 @@ impl std::fmt::Display for RulesError {
             ),
             Self::Duplicate(id) => write!(f, "the capability {id} is listed twice"),
             Self::Empty => write!(f, "an empty capability id or secret word"),
+            Self::Floor => write!(f, "releasable holds a class that can never be released"),
+            Self::Loosened(id) => write!(
+                f,
+                "the capability {id} is held as never-for-AI and the table loosens it"
+            ),
         }
     }
 }
