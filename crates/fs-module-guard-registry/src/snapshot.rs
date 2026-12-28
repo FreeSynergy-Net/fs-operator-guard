@@ -7,8 +7,9 @@ use std::collections::BTreeSet;
 
 use fs_core_contract::ActorId;
 use fs_core_door_guard::{
-    BindingLevel, Capability, Guard, GuardBody, GuardBounds, GuardFamily, GuardRef, GuardRevision, GuardTree, InstanceName,
-    OperatorKind, OperatorRef, PositiveRef, StoredActor, StoredBase, StoredTree,
+    BindingLevel, Capability, Guard, GuardBody, GuardBounds, GuardFamily, GuardRef, GuardRevision,
+    GuardTree, InstanceName, OperatorKind, OperatorRef, PositiveRef, StoredActor, StoredBase,
+    StoredTree,
 };
 use fs_core_value::CheckedName;
 
@@ -55,11 +56,19 @@ impl Snapshot {
     ///
     /// # Errors
     /// [`SnapshotError`]: a list over the ceiling, a capability bound twice.
-    pub fn new(revision: GuardRevision, bindings: Vec<Binding>, bounds: &GuardBounds) -> Result<Self, SnapshotError> {
+    pub fn new(
+        revision: GuardRevision,
+        bindings: Vec<Binding>,
+        bounds: &GuardBounds,
+    ) -> Result<Self, SnapshotError> {
         let mut seen = BTreeSet::new();
         let mut bound = Vec::with_capacity(bindings.len());
         for binding in bindings {
-            let key = format!("{}.{}", binding.capability.module(), binding.capability.word());
+            let key = format!(
+                "{}.{}",
+                binding.capability.module(),
+                binding.capability.word()
+            );
             if !seen.insert(key.clone()) {
                 return Err(SnapshotError::Duplicate);
             }
@@ -68,7 +77,15 @@ impl Snapshot {
                 OperatorKind::fixed("guard.actors"),
                 InstanceName::parse(&instance_of(&key)).map_err(|_| SnapshotError::Name)?,
             );
-            bound.push((binding.capability, GuardRef::new(operator, GuardFamily::Actors, BindingLevel::Capability, body)));
+            bound.push((
+                binding.capability,
+                GuardRef::new(
+                    operator,
+                    GuardFamily::Actors,
+                    BindingLevel::Capability,
+                    body,
+                ),
+            ));
         }
         Ok(Self { revision, bound })
     }
@@ -94,13 +111,26 @@ impl Snapshot {
     /// The guards bound to a capability.
     #[must_use]
     pub fn for_capability(&self, capability: &Capability) -> Vec<GuardRef> {
-        self.bound.iter().filter(|(c, _)| c == capability).map(|(_, guard)| guard.clone()).collect()
+        self.bound
+            .iter()
+            .filter(|(c, _)| c == capability)
+            .map(|(_, guard)| guard.clone())
+            .collect()
     }
 }
 
 /// The instance name of the guard of a capability: lower-case, `-` for anything the name does not allow, at most 64 bytes.
 fn instance_of(key: &str) -> String {
-    let plain: String = key.chars().map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c.to_ascii_lowercase() } else { '-' }).collect();
+    let plain: String = key
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') {
+                c.to_ascii_lowercase()
+            } else {
+                '-'
+            }
+        })
+        .collect();
     let mut name = format!("release-{plain}");
     name.truncate(64);
     name
@@ -109,16 +139,20 @@ fn instance_of(key: &str) -> String {
 fn body_of(who: Who, bounds: &GuardBounds) -> Result<GuardBody, SnapshotError> {
     match who {
         Who::Human => Ok(GuardBody::Tree(
-            Guard::bounded(GuardTree::Leaf(PositiveRef::Human), bounds).map_err(|_| SnapshotError::Name)?,
+            Guard::bounded(GuardTree::Leaf(PositiveRef::Human), bounds)
+                .map_err(|_| SnapshotError::Name)?,
         )),
         Who::Listed(list) if !list.is_empty() => {
             if list.len() > bounds.max_listed() {
                 return Err(SnapshotError::ListTooLong);
             }
-            let guard = Guard::bounded(GuardTree::Leaf(PositiveRef::Listed(list)), bounds).map_err(|_| SnapshotError::ListTooLong)?;
+            let guard = Guard::bounded(GuardTree::Leaf(PositiveRef::Listed(list)), bounds)
+                .map_err(|_| SnapshotError::ListTooLong)?;
             Ok(GuardBody::Tree(guard))
         }
         // Nobody: an empty list is refused when the door loads it, so the target is refused (a coded refusal, never a pass).
-        Who::Listed(_) | Who::Nobody => Ok(GuardBody::Stored(StoredTree::Leaf(StoredBase::Listed(Vec::<StoredActor>::new())))),
+        Who::Listed(_) | Who::Nobody => Ok(GuardBody::Stored(StoredTree::Leaf(
+            StoredBase::Listed(Vec::<StoredActor>::new()),
+        ))),
     }
 }

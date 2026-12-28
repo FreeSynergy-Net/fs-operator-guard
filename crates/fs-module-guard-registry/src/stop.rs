@@ -27,7 +27,12 @@ pub struct StopReader {
 #[must_use]
 pub fn stop_pair() -> (StopWriter, StopReader) {
     let cell: Cell = Arc::new(Mutex::new(None));
-    (StopWriter { cell: Arc::clone(&cell) }, StopReader { cell })
+    (
+        StopWriter {
+            cell: Arc::clone(&cell),
+        },
+        StopReader { cell },
+    )
 }
 
 impl StopWriter {
@@ -35,7 +40,10 @@ impl StopWriter {
     /// the ceiling of the door).
     pub fn record(&self, state: StopState) {
         // A poisoned lock still holds a state; the new write replaces it.
-        let mut cell = self.cell.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut cell = self
+            .cell
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         *cell = Some((state, Instant::now()));
     }
 }
@@ -45,6 +53,9 @@ impl StopSource for StopReader {
         // A poisoned lock means a writer panicked: the state is not trusted, the door refuses.
         let cell = self.cell.lock().map_err(|_| StopUnreadable)?;
         let (state, at) = (*cell).ok_or(StopUnreadable)?;
-        Ok(StopReading { state, age: at.elapsed() })
+        Ok(StopReading {
+            state,
+            age: at.elapsed(),
+        })
     }
 }

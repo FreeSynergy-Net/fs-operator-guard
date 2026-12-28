@@ -3,7 +3,9 @@
 //! Pattern: Repository (the door's trait) over an immutable value; a new state is a NEW registry, so the revision a step reads cannot
 //! change under it.
 
-use fs_core_door_guard::{Digest, GuardRef, GuardRegistry, GuardRevision, RegistryError, Target, guard_set_digest};
+use fs_core_door_guard::{
+    Digest, GuardRef, GuardRegistry, GuardRevision, RegistryError, Target, guard_set_digest,
+};
 
 use crate::Snapshot;
 
@@ -28,7 +30,11 @@ impl SnapshotRegistry {
 
     /// A read at another revision than the one this registry holds is refused: the state moved, the step starts again.
     fn at(&self, rev: GuardRevision) -> Result<(), RegistryError> {
-        if rev == self.snapshot.revision() { Ok(()) } else { Err(RegistryError::Unreadable) }
+        if rev == self.snapshot.revision() {
+            Ok(())
+        } else {
+            Err(RegistryError::Unreadable)
+        }
     }
 }
 

@@ -32,5 +32,8 @@ fn a_clone_of_the_reader_sees_the_same_state() {
     let (writer, reader) = stop_pair();
     let other = reader.clone();
     writer.record(StopState::Stopped(StopScope::Seats));
-    assert_eq!(other.reading().unwrap().state, StopState::Stopped(StopScope::Seats));
+    assert_eq!(
+        other.reading().unwrap().state,
+        StopState::Stopped(StopScope::Seats)
+    );
 }
