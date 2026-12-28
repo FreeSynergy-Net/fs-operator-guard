@@ -2,7 +2,7 @@
 
 use fs_module_guard_rules::{CapabilityRule as New, RiskClass, Rules};
 use fs_module_message_contract::ToolCallRisk as R;
-use fs_operators_guard_actors::{CapabilityRule as Old, capability_rule, provisional_table};
+use fs_operator_guard_actors::{CapabilityRule as Old, capability_rule, provisional_table};
 
 fn same(old: Old, new: New) -> bool {
     match (old, new) {

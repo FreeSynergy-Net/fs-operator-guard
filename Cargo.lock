@@ -761,7 +761,7 @@ name = "fs-module-guard-rules"
 version = "0.0.1"
 dependencies = [
  "fs-module-message-contract",
- "fs-operators-guard-actors",
+ "fs-operator-guard-actors",
  "serde",
  "toml 0.9.12+spec-1.1.0",
  "unicode-normalization",
@@ -815,7 +815,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-operators-guard-actors"
+name = "fs-operator-guard-actors"
 version = "0.0.1"
 dependencies = [
  "async-trait",
