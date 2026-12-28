@@ -167,6 +167,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "base64ct"
+version = "1.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+
+[[package]]
 name = "bigdecimal"
 version = "0.4.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -430,6 +436,12 @@ dependencies = [
 
 [[package]]
 name = "const-oid"
+version = "0.9.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+
+[[package]]
+name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
@@ -527,6 +539,43 @@ dependencies = [
 ]
 
 [[package]]
+name = "curve25519-dalek"
+version = "4.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00ec63202285a38b173f6a32e4d8accb41002d00329bffad4e59b9f2741dc8e2"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.2.17",
+ "curve25519-dalek-derive",
+ "digest 0.10.7",
+ "fiat-crypto",
+ "rustc_version",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek-derive"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "der"
+version = "0.7.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
+dependencies = [
+ "const-oid 0.9.6",
+ "zeroize",
+]
+
+[[package]]
 name = "deranged"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -549,7 +598,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
  "block-buffer 0.12.3",
- "const-oid",
+ "const-oid 0.10.3",
  "crypto-common 0.2.2",
 ]
 
@@ -565,10 +614,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed25519"
+version = "2.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
+dependencies = [
+ "pkcs8",
+ "signature",
+]
+
+[[package]]
 name = "ed25519-compact"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9547879431a90e352a35863a54416d92898a787b9af09e6ae2e09a96bd78be80"
+
+[[package]]
+name = "ed25519-dalek"
+version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9"
+dependencies = [
+ "curve25519-dalek",
+ "ed25519",
+ "serde",
+ "sha2 0.10.9",
+ "subtle",
+ "zeroize",
+]
 
 [[package]]
 name = "either"
@@ -654,6 +727,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
+name = "fiat-crypto"
+version = "0.2.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -664,6 +743,173 @@ name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+
+[[package]]
+name = "fracindex"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c99752c09ac7ea07d49db61bfe85e35ff5415c679b38bc6aeef8d5252ad0954c"
+dependencies = [
+ "smallvec",
+]
+
+[[package]]
+name = "fs-core-code"
+version = "0.4.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-registry?rev=d17fbc62628d60e324f668cc704035f4ab375ca7#d17fbc62628d60e324f668cc704035f4ab375ca7"
+
+[[package]]
+name = "fs-core-command"
+version = "0.4.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-registry?rev=d17fbc62628d60e324f668cc704035f4ab375ca7#d17fbc62628d60e324f668cc704035f4ab375ca7"
+dependencies = [
+ "fs-core-value",
+]
+
+[[package]]
+name = "fs-core-connector"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-connector?rev=62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a#62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a"
+dependencies = [
+ "fs-core-contract",
+ "fs-core-os",
+]
+
+[[package]]
+name = "fs-core-contract"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-connector?rev=62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a#62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a"
+dependencies = [
+ "capnp",
+ "fs-core-command",
+ "fs-core-time",
+ "fs-core-value",
+]
+
+[[package]]
+name = "fs-core-door-client"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-door?rev=26fb71ec3a078d057fde8214ccce7ba747286bb4#26fb71ec3a078d057fde8214ccce7ba747286bb4"
+dependencies = [
+ "ed25519-dalek",
+ "fs-core-connector",
+ "fs-core-contract",
+ "fs-core-time",
+ "fs-core-value",
+]
+
+[[package]]
+name = "fs-core-format"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+dependencies = [
+ "fs-core-value",
+]
+
+[[package]]
+name = "fs-core-format-finding"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+dependencies = [
+ "fs-core-format",
+ "fs-core-value",
+]
+
+[[package]]
+name = "fs-core-format-path"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+dependencies = [
+ "icu_casemap",
+ "icu_normalizer",
+ "icu_properties",
+]
+
+[[package]]
+name = "fs-core-format-synonyms"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+dependencies = [
+ "fs-core-format",
+ "fs-core-value",
+ "toml 0.9.12+spec-1.1.0",
+]
+
+[[package]]
+name = "fs-core-object-host"
+version = "0.9.0"
+dependencies = [
+ "fs-core-contract",
+ "fs-core-door-client",
+ "fs-core-format-path",
+ "fs-core-time",
+ "fs-core-value",
+ "fs-format-fsp",
+ "fs-object",
+ "fs-objects 0.9.0",
+ "sha2 0.11.3",
+ "tokio",
+ "turso",
+]
+
+[[package]]
+name = "fs-core-object-kit"
+version = "0.9.0"
+dependencies = [
+ "ed25519-dalek",
+ "fs-core-connector",
+ "fs-core-contract",
+ "fs-core-door-client",
+ "fs-core-object-host",
+ "fs-core-time",
+ "fs-core-value",
+ "fs-format-fsp",
+ "fs-objects 0.9.0",
+ "sha2 0.11.3",
+]
+
+[[package]]
+name = "fs-core-os"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-connector?rev=62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a#62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a"
+dependencies = [
+ "fs-core-contract",
+ "fs-core-time",
+ "fs-core-value",
+ "rustix 1.1.7",
+ "sha2 0.11.3",
+ "tempfile",
+]
+
+[[package]]
+name = "fs-core-time"
+version = "0.4.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-registry?rev=d17fbc62628d60e324f668cc704035f4ab375ca7#d17fbc62628d60e324f668cc704035f4ab375ca7"
+
+[[package]]
+name = "fs-core-value"
+version = "0.4.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-registry?rev=d17fbc62628d60e324f668cc704035f4ab375ca7#d17fbc62628d60e324f668cc704035f4ab375ca7"
+dependencies = [
+ "fs-core-code",
+ "iri-string",
+ "serde",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "fs-format-fsp"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+dependencies = [
+ "fs-core-command",
+ "fs-core-format",
+ "fs-core-format-finding",
+ "fs-core-format-synonyms",
+ "fs-core-value",
+ "semver",
+ "toml 0.9.12+spec-1.1.0",
+]
 
 [[package]]
 name = "fs-kernel-decision"
@@ -765,8 +1011,18 @@ dependencies = [
  "async-trait",
  "fs-kernel-interfaces",
  "fs-kernel-risk",
- "fs-objects",
+ "fs-objects 0.5.1",
  "serde",
+]
+
+[[package]]
+name = "fs-object"
+version = "0.9.0"
+dependencies = [
+ "fs-core-time",
+ "fs-core-value",
+ "serde",
+ "sha2 0.11.3",
 ]
 
 [[package]]
@@ -803,6 +1059,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-objects"
+version = "0.9.0"
+dependencies = [
+ "base64",
+ "chrono",
+ "fracindex",
+ "fs-core-code",
+ "fs-core-time",
+ "fs-core-value",
+ "getrandom 0.3.4",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "thiserror",
+ "tokio",
+ "turso",
+ "unicode-normalization",
+ "uuid",
+]
+
+[[package]]
 name = "fs-operator-guard"
 version = "0.0.1"
 dependencies = [
@@ -812,7 +1089,7 @@ dependencies = [
  "fs-kernel-interfaces",
  "fs-kernel-types",
  "fs-module-message-contract",
- "fs-objects",
+ "fs-objects 0.5.1",
  "getrandom 0.3.4",
  "serde",
  "serde_json",
@@ -834,6 +1111,14 @@ dependencies = [
  "toml 0.9.12+spec-1.1.0",
  "unicode-normalization",
  "unicode-security",
+]
+
+[[package]]
+name = "fs-operator-guard-sheet"
+version = "0.0.1"
+dependencies = [
+ "fs-core-object-kit",
+ "tokio",
 ]
 
 [[package]]
@@ -1083,6 +1368,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "icu_casemap"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a6f143e9349267b80ae071a6ec25d4797c45756d8b2671a8b24b7b25b81ab94"
+dependencies = [
+ "icu_casemap_data",
+ "icu_collections",
+ "icu_locale_core",
+ "icu_properties",
+ "icu_provider",
+ "potential_utf",
+ "writeable",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_casemap_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "71a5c321208537711696af55bc2ab5dad939e4f6e0aef92dd6a2555deceedf3a"
+
+[[package]]
 name = "icu_collator"
 version = "2.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1115,6 +1422,7 @@ checksum = "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd"
 dependencies = [
  "displaydoc",
  "potential_utf",
+ "serde",
  "utf8_iter",
  "yoke",
  "zerofrom",
@@ -1700,6 +2008,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
+name = "pkcs8"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7"
+dependencies = [
+ "der",
+ "spki",
+]
+
+[[package]]
 name = "polling"
 version = "3.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2256,6 +2574,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "signature"
+version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
+dependencies = [
+ "rand_core 0.6.4",
+]
+
+[[package]]
 name = "simdutf8"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2311,6 +2638,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
 dependencies = [
  "lock_api",
+]
+
+[[package]]
+name = "spki"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d"
+dependencies = [
+ "base64ct",
+ "der",
 ]
 
 [[package]]
@@ -2574,10 +2911,12 @@ version = "0.9.12+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf92845e79fc2e2def6a5d828f0801e29a2f8acc037becc5ab08595c7d5e9863"
 dependencies = [
+ "indexmap",
  "serde_core",
  "serde_spanned 1.1.3",
  "toml_datetime 0.7.5+spec-1.1.0",
  "toml_parser",
+ "toml_writer",
  "winnow 0.7.15",
 ]
 
@@ -3432,3 +3771,145 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[patch.unused]]
+name = "fs-core-component"
+version = "0.0.1"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-component?rev=dab1646a3fcabf9ae49b9e805df41be5e6e0bbb1#dab1646a3fcabf9ae49b9e805df41be5e6e0bbb1"
+
+[[patch.unused]]
+name = "fs-core-compositor"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-compositor?rev=44b58433eda8f2b164e1a20920e872b481622480#44b58433eda8f2b164e1a20920e872b481622480"
+
+[[patch.unused]]
+name = "fs-core-compositor-contract"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-compositor?rev=44b58433eda8f2b164e1a20920e872b481622480#44b58433eda8f2b164e1a20920e872b481622480"
+
+[[patch.unused]]
+name = "fs-core-compositor-kit"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-compositor?rev=44b58433eda8f2b164e1a20920e872b481622480#44b58433eda8f2b164e1a20920e872b481622480"
+
+[[patch.unused]]
+name = "fs-core-door-keys"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-door?rev=26fb71ec3a078d057fde8214ccce7ba747286bb4#26fb71ec3a078d057fde8214ccce7ba747286bb4"
+
+[[patch.unused]]
+name = "fs-core-door-service"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-door?rev=26fb71ec3a078d057fde8214ccce7ba747286bb4#26fb71ec3a078d057fde8214ccce7ba747286bb4"
+
+[[patch.unused]]
+name = "fs-core-door-wiring-kit"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-door?rev=26fb71ec3a078d057fde8214ccce7ba747286bb4#26fb71ec3a078d057fde8214ccce7ba747286bb4"
+
+[[patch.unused]]
+name = "fs-core-engine-contract"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-engine?rev=df08d01076b07d9bae7989bc92b937cb6e80f85c#df08d01076b07d9bae7989bc92b937cb6e80f85c"
+
+[[patch.unused]]
+name = "fs-core-format-command-line"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-html"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-markdown"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-mcp"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-reader"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-shortcut"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-target"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-toml"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-format-workflow"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=ababe9128c3fcf64a9b05e5430a5415902774227#ababe9128c3fcf64a9b05e5430a5415902774227"
+
+[[patch.unused]]
+name = "fs-core-install-plan"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-connector?rev=62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a#62ae60944604d2e9fe0aa78d3229eb1a2a58ea1a"
+
+[[patch.unused]]
+name = "fs-core-module"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-module?rev=3cc96e7e4747488dcaf8fb5f76eab935b3ed64a2#3cc96e7e4747488dcaf8fb5f76eab935b3ed64a2"
+
+[[patch.unused]]
+name = "fs-core-object-serve"
+version = "0.9.0"
+
+[[patch.unused]]
+name = "fs-core-object-text"
+version = "0.9.0"
+
+[[patch.unused]]
+name = "fs-core-object-text-icu"
+version = "0.9.0"
+
+[[patch.unused]]
+name = "fs-core-registry"
+version = "0.4.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-core-registry?rev=d17fbc62628d60e324f668cc704035f4ab375ca7#d17fbc62628d60e324f668cc704035f4ab375ca7"
+
+[[patch.unused]]
+name = "fs-engine-blinc"
+version = "0.0.1"
+source = "git+https://github.com/FreeSynergy-Net/fs-engine-blinc?rev=0d3e11948209c9b46ca247ca229ae3318deb9340#0d3e11948209c9b46ca247ca229ae3318deb9340"
+
+[[patch.unused]]
+name = "fs-object-language-tag"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-object-language-tag?rev=2cc85c6bb946c27a2e6cbf3b6485195e7a1d4946#2cc85c6bb946c27a2e6cbf3b6485195e7a1d4946"
+
+[[patch.unused]]
+name = "fs-workflow-act"
+version = "0.5.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-workflow?rev=c927ebcc25f6bf16a02ea2407a9bf5b901cbf698#c927ebcc25f6bf16a02ea2407a9bf5b901cbf698"
+
+[[patch.unused]]
+name = "fs-workflow-act-handler"
+version = "0.5.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-workflow?rev=c927ebcc25f6bf16a02ea2407a9bf5b901cbf698#c927ebcc25f6bf16a02ea2407a9bf5b901cbf698"
+
+[[patch.unused]]
+name = "fs-workflow-runner"
+version = "0.5.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-workflow?rev=c927ebcc25f6bf16a02ea2407a9bf5b901cbf698#c927ebcc25f6bf16a02ea2407a9bf5b901cbf698"
+
+[[patch.unused]]
+name = "fs-workflow-starter"
+version = "0.5.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-workflow?rev=c927ebcc25f6bf16a02ea2407a9bf5b901cbf698#c927ebcc25f6bf16a02ea2407a9bf5b901cbf698"
