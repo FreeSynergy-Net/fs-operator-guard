@@ -757,18 +757,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-module-guard-rules"
-version = "0.0.1"
-dependencies = [
- "fs-module-message-contract",
- "fs-operator-guard-actors",
- "serde",
- "toml 0.9.12+spec-1.1.0",
- "unicode-normalization",
- "unicode-security",
-]
-
-[[package]]
 name = "fs-module-message-contract"
 version = "0.2.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -815,7 +803,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-operator-guard-actors"
+name = "fs-operator-guard"
 version = "0.0.1"
 dependencies = [
  "async-trait",
@@ -832,6 +820,18 @@ dependencies = [
  "tempfile",
  "thiserror",
  "tokio",
+ "unicode-normalization",
+ "unicode-security",
+]
+
+[[package]]
+name = "fs-operator-guard-rules"
+version = "0.0.1"
+dependencies = [
+ "fs-module-message-contract",
+ "fs-operator-guard",
+ "serde",
+ "toml 0.9.12+spec-1.1.0",
  "unicode-normalization",
  "unicode-security",
 ]

@@ -1,8 +1,8 @@
-# fs-operator-guard-actors
+# fs-operator-guard
 
 The AI guard module of FreeSynergy: the state document, invitations and consent. The guard's decision runs in the door, not in this module.
 
-Today the crate `fs-operator-guard-actors` decides only the AI release (who is invited, what is released, brake, stop); the guard layer that lets only a person through (`in_person`) is NOT built yet.
+Today the crate `fs-operator-guard` decides only the AI release (who is invited, what is released, brake, stop); the guard layer that lets only a person through (`in_person`) is NOT built yet.
 
 First slice in preparation; the code moves here from the legacy fs-messages (MB-5 stage 1).
 
