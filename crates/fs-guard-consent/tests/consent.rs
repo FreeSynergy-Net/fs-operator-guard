@@ -59,7 +59,10 @@ fn a_live_consent_for_the_record_lets_an_ai_seat_read_it_and_nothing_else() {
     let consent = grant(Subject::Record(record(1)), Grantee::AnyAi, HOUR).expect("granted");
     let all = [consent];
     assert!(allows(&all, &ask(1, "seat:claude-1", true), now()));
-    assert!(!allows(&all, &ask(2, "seat:claude-1", true), now()), "another record");
+    assert!(
+        !allows(&all, &ask(2, "seat:claude-1", true), now()),
+        "another record"
+    );
 }
 
 #[test]
@@ -84,7 +87,11 @@ fn a_consent_never_covers_a_record_of_another_owner() {
 #[test]
 fn the_grantee_is_the_ai_seats_or_one_named_seat() {
     let any = grant(Subject::Record(record(1)), Grantee::AnyAi, HOUR).expect("granted");
-    assert!(allows(&[any.clone()], &ask(1, "seat:claude-2", true), now()));
+    assert!(allows(
+        &[any.clone()],
+        &ask(1, "seat:claude-2", true),
+        now()
+    ));
     assert!(
         !allows(&[any], &ask(1, "seat:helper", false), now()),
         "a seat that is not an AI seat is not covered by the AI kind"
@@ -95,7 +102,11 @@ fn the_grantee_is_the_ai_seats_or_one_named_seat() {
         HOUR,
     )
     .expect("granted");
-    assert!(allows(&[one.clone()], &ask(1, "seat:claude-1", true), now()));
+    assert!(allows(
+        &[one.clone()],
+        &ask(1, "seat:claude-1", true),
+        now()
+    ));
     assert!(!allows(&[one], &ask(1, "seat:claude-2", true), now()));
 }
 
@@ -103,9 +114,17 @@ fn the_grantee_is_the_ai_seats_or_one_named_seat() {
 fn an_expired_consent_is_no_consent_and_the_expiry_instant_itself_is_over() {
     let consent = grant(Subject::Record(record(1)), Grantee::AnyAi, HOUR).expect("granted");
     let all = [consent];
-    assert!(allows(&all, &ask(1, "seat:claude-1", true), later(HOUR - 1)));
+    assert!(allows(
+        &all,
+        &ask(1, "seat:claude-1", true),
+        later(HOUR - 1)
+    ));
     assert!(!allows(&all, &ask(1, "seat:claude-1", true), later(HOUR)));
-    assert!(!allows(&all, &ask(1, "seat:claude-1", true), later(HOUR + 1)));
+    assert!(!allows(
+        &all,
+        &ask(1, "seat:claude-1", true),
+        later(HOUR + 1)
+    ));
 }
 
 #[test]
@@ -117,7 +136,14 @@ fn the_expiry_is_required_in_the_future_and_has_a_ceiling() {
             "life {life}"
         );
     }
-    assert!(grant(Subject::Record(record(1)), Grantee::AnyAi, CONSENT_LIFE_MAX_MILLIS).is_ok());
+    assert!(
+        grant(
+            Subject::Record(record(1)),
+            Grantee::AnyAi,
+            CONSENT_LIFE_MAX_MILLIS
+        )
+        .is_ok()
+    );
     assert_eq!(
         grant(
             Subject::Record(record(1)),
@@ -157,15 +183,24 @@ fn only_the_owner_in_person_grants() {
 fn a_revoked_consent_is_no_consent_and_only_the_owner_in_person_revokes() {
     let mut consent = grant(Subject::Record(record(1)), Grantee::AnyAi, HOUR).expect("granted");
     for maker in [Maker::Run, Maker::Ai, Maker::Machine] {
-        assert_eq!(consent.revoke(&maker).err(), Some(Refused::NotTheOwnerInPerson));
+        assert_eq!(
+            consent.revoke(&maker).err(),
+            Some(Refused::NotTheOwnerInPerson)
+        );
     }
     assert_eq!(
         consent
-            .revoke(&Maker::Person(Reference::parse("person:other").expect("a reference")))
+            .revoke(&Maker::Person(
+                Reference::parse("person:other").expect("a reference")
+            ))
             .err(),
         Some(Refused::NotTheOwnerInPerson)
     );
-    assert!(allows(&[consent.clone()], &ask(1, "seat:claude-1", true), now()));
+    assert!(allows(
+        &[consent.clone()],
+        &ask(1, "seat:claude-1", true),
+        now()
+    ));
     consent.revoke(&in_person()).expect("revoked");
     assert!(consent.is_revoked());
     assert!(!allows(&[consent], &ask(1, "seat:claude-1", true), now()));
@@ -187,7 +222,13 @@ fn one_live_consent_among_dead_ones_is_enough() {
 
 #[test]
 fn the_refusals_have_stable_codes() {
-    assert_eq!(Refused::ExpiryNotInFuture.code(), "consent-expiry-not-in-future");
+    assert_eq!(
+        Refused::ExpiryNotInFuture.code(),
+        "consent-expiry-not-in-future"
+    );
     assert_eq!(Refused::ExpiryTooFar.code(), "consent-expiry-too-far");
-    assert_eq!(Refused::NotTheOwnerInPerson.code(), "consent-not-the-owner-in-person");
+    assert_eq!(
+        Refused::NotTheOwnerInPerson.code(),
+        "consent-not-the-owner-in-person"
+    );
 }
