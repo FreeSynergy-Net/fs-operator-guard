@@ -22,7 +22,11 @@ async fn stopped_rig_with(tune: impl FnOnce(&mut GuardConfig)) -> Rig {
     r
 }
 
-#[tokio::test]
+// The clock is PAUSED: every wait of the engine (`tokio::time::timeout`) and every sleep of this test runs on virtual time, which moves
+// only when all tasks are idle, so the margins below are exact and a late runner cannot turn the order of the events. The held steps
+// wait for `go` (an event), the store stays the real Turso file store. Four reds against two greens on Windows CI showed that real
+// margins of 300 ms are a timing test on a shared runner.
+#[tokio::test(start_paused = true)]
 async fn a_stop_behind_a_slow_reopen_is_not_lost_when_the_wait_for_the_lock_ends() {
     // The waits are scaled up (`WAIT`): the test lets time pass against them, and what it needs is a MARGIN that is a share of the
     // wait, so a runner that is late by 100 ms (Windows CI was) cannot turn the order of the events. The stop waits 2 x WAIT for the
