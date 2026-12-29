@@ -1,11 +1,10 @@
 //! The arguments digest: what exactly a decision is about.
 //!
 //! Pattern: none, allowed by section 2 (a small set of pure functions for one concept). Free functions: SHA-256 over a fixed context, the caller, the
-//! conversation of its turn, the tool name and the canonical arguments, each with its length in front,
+//! conversation of its turn (its id as text), the tool name and the canonical arguments, each with its length in front,
 //! so nothing can move from one field to another. No input is hashed as its own explicit value, so `{}` and "no input" differ and later input changes
 //! the digest. Keys are not secret, and nothing here is: the digest is shown to the person's device.
 
-use fs_objects::ObjectId;
 use sha2::{Digest, Sha256};
 
 use crate::arguments::Arguments;
@@ -26,7 +25,7 @@ fn field(hash: &mut Sha256, bytes: &[u8]) {
 /// conversation cannot be spent in another.
 pub fn arguments_digest(
     caller: &str,
-    conversation: Option<ObjectId>,
+    conversation: Option<&str>,
     tool: &str,
     arguments: &Arguments,
 ) -> Vec<u8> {
@@ -37,7 +36,7 @@ pub fn arguments_digest(
         None => field(&mut hash, NO_CONVERSATION),
         Some(id) => {
             field(&mut hash, CONVERSATION);
-            field(&mut hash, id.to_string().as_bytes());
+            field(&mut hash, id.as_bytes());
         }
     }
     field(&mut hash, tool.as_bytes());

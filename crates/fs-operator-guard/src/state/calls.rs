@@ -94,7 +94,13 @@ impl GuardDoc {
             Ok(invitation) => invitation,
             Err(refusal) => return Evaluation::Refuse(refusal),
         };
-        let digest = hex(&arguments_digest(caller, turn, capability, arguments));
+        let turn_text = turn.map(|id| id.to_string());
+        let digest = hex(&arguments_digest(
+            caller,
+            turn_text.as_deref(),
+            capability,
+            arguments,
+        ));
         let held = self.matching(caller, &digest, now);
         // Only a read can be marked. A marked read is never covered by a release of its class.
         let marked = counts_as_marked(capability, sensitive);
@@ -200,9 +206,10 @@ impl GuardDoc {
             return Err(refusal);
         }
         let call = &mut self.calls[at];
+        let turn_text = call.turn.map(|id| id.to_string());
         let digest = hex(&arguments_digest(
             &call.caller,
-            call.turn,
+            turn_text.as_deref(),
             &call.capability,
             arguments,
         ));
